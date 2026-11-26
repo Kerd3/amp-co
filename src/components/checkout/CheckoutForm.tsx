@@ -45,7 +45,11 @@ const FIELD_ORDER: (keyof CheckoutInput)[] = [
   "notes",
 ];
 
-export type PlaceOrderHandler = (values: CheckoutValues) => Promise<void> | void;
+/** values: parsed form; raw: the form exactly as typed, which the server validates again. */
+export type PlaceOrderHandler = (
+  values: CheckoutValues,
+  raw: CheckoutInput,
+) => Promise<void> | void;
 
 type CheckoutFormProps = {
   onPlaceOrder: PlaceOrderHandler;
@@ -101,7 +105,7 @@ export function CheckoutForm({ onPlaceOrder, totalLabel, blocked }: CheckoutForm
         submitting.current = true;
         try {
           storeSavedAddress(values.saveAddress ? values.address : null);
-          await onPlaceOrder(values);
+          await onPlaceOrder(values, methods.getValues());
         } finally {
           submitting.current = false;
         }

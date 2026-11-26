@@ -1,0 +1,126 @@
+/**
+ * Order creation, shared by every order store. The browser sends only what
+ * the shopper chose (product, colour, quantity, currency) plus the form;
+ * every price and total is recalculated here from the catalog.
+ */
+import { z } from "zod";
+import { getProductById } from "@/data/products";
+import { priceCart } from "./cart";
+import { CURRENCIES } from "./money";
+import type { CartItem, Order, Product } from "./types";
+import { cartItemsSchema, checkoutSchema } from "./validation";
+
+export type NewOrder = Omit<Order, "id" | "createdAt" | "status"> & { idempotencyKey: string };
+
+export type OrderStore = {
+  /**
+   * Saves an order and returns its id. Saving the same idempotency key twice
+   * returns the first order's id instead of creating a second order.
+   */
+  insert(order: NewOrder): Promise<{ id: string; created: boolean }>;
+};
+
+export type PlaceOrderResult =
+  | { ok: true; orderId: string }
+  | { ok: false; error: string; fieldErrors?: Record<string, string> };
+
+export const placeOrderInputSchema = z.object({
+  /** Raw form values; validated again with the same schema the browser used. */
+  checkout: z.unknown(),
+  items: cartItemsSchema.min(1),
+  currency: z.enum(CURRENCIES),
+  idempotencyKey: z.uuid(),
+});
+
+export const ORDER_ERRORS = {
+  badRequest: "Something went wrong with your order. Refresh the page and try again.",
+  invalidDetails: "Some of your details need another look. Check the form and try again.",
+  storeFailed: "We couldn't place your order right now. Please try again in a moment.",
+} as const;
+
+type Lookup = (productId: string) => Product | undefined;
+
+/** Adds up repeated lines for the same product and colour. */
+function mergeLines(items: readonly CartItem[]): CartItem[] {
+  const merged = new Map<string, CartItem>();
+  for (const item of items) {
+    const key = `${item.productId}:${item.color}`;
+    const existing = merged.get(key);
+    merged.set(key, existing ? { ...existing, quantity: existing.quantity + item.quantity } : item);
+  }
+  return [...merged.values()];
+}
+
+/** Returns a message for the first line the catalog cannot fill, or null. */
+function stockProblem(items: readonly CartItem[], lookup: Lookup): string | null {
+  for (const item of items) {
+    const product = lookup(item.productId);
+    const color = product?.colors.find((c) => c.name === item.color);
+    if (!product || !color) return "An item in your cart is no longer sold. Review your cart.";
+    if (color.stock === 0) {
+      return `${product.name} (${color.name}) is sold out. Remove it from your cart to continue.`;
+    }
+    if (item.quantity > color.stock) {
+      return `Only ${color.stock} of ${product.name} (${color.name}) left. Lower the quantity to continue.`;
+    }
+  }
+  return null;
+}
+
+export async function createOrder(
+  input: unknown,
+  store: OrderStore,
+  lookup: Lookup = getProductById,
+): Promise<PlaceOrderResult> {
+  const request = placeOrderInputSchema.safeParse(input);
+  if (!request.success) return { ok: false, error: ORDER_ERRORS.badRequest };
+
+  const checkout = checkoutSchema.safeParse(request.data.checkout);
+  if (!checkout.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of checkout.error.issues) {
+      const field = issue.path.join(".");
+      fieldErrors[field] ??= issue.message;
+    }
+    return { ok: false, error: ORDER_ERRORS.invalidDetails, fieldErrors };
+  }
+
+  const items = mergeLines(request.data.items);
+  const problem = stockProblem(items, lookup);
+  if (problem) return { ok: false, error: problem };
+
+  const { currency, idempotencyKey } = request.data;
+  const totals = priceCart(items, lookup, currency);
+
+  const order: NewOrder = {
+    currency,
+    items: totals.lines.map((line) => ({
+      productId: line.product.id,
+      name: line.product.name,
+      color: line.color.name,
+      quantity: line.item.quantity,
+      unitPrice: line.unitPrice,
+    })),
+    subtotal: totals.subtotal,
+    shipping: totals.shipping,
+    discount: totals.discount,
+    total: totals.total,
+    customer: checkout.data.customer,
+    address: checkout.data.address,
+    paymentMethod: "COD",
+    idempotencyKey,
+  };
+
+  try {
+    const { id } = await store.insert(order);
+    return { ok: true, orderId: id };
+  } catch (error) {
+    console.error("Saving the order failed", error);
+    return { ok: false, error: ORDER_ERRORS.storeFailed };
+  }
+}
+
+/** Formats an order number, for example AMP-2026-000123 (matches the SQL default). */
+export function formatOrderNumber(sequence: number, date = new Date()): string {
+  return `AMP-${date.getUTCFullYear()}-${String(sequence).padStart(6, "0")}`;
+}

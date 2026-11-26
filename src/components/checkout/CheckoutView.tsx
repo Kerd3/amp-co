@@ -1,20 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { placeOrder } from "@/app/checkout/actions";
 import { useCart } from "@/components/cart/useCart";
+import { useCartStore } from "@/lib/cart-store";
+import { useCurrencyStore } from "@/lib/currency-store";
 import { formatMoney } from "@/lib/money";
+import type { PlaceOrderResult } from "@/lib/orders";
 import { showToast } from "@/lib/toast-store";
 import { CheckoutForm, type PlaceOrderHandler } from "./CheckoutForm";
 import { OrderSummary } from "./OrderSummary";
 
-/** Until the place-order server action lands in build step 10. */
-const notSavedYet: PlaceOrderHandler = () => {
-  showToast(
-    "Your details look good. Saving orders arrives in the next update, so nothing was ordered.",
-    "info",
-  );
-};
+export const NETWORK_ERROR =
+  "We couldn't reach the store. Check your connection and try again; your order won't be placed twice.";
 
 function CheckoutSkeleton() {
   return (
@@ -38,10 +37,39 @@ function CheckoutSkeleton() {
  * Checkout body. Waits for the saved cart, then sends shoppers with an empty
  * cart back to /cart (spec). Totals follow the selected currency live.
  */
-export function CheckoutView({ onPlaceOrder = notSavedYet }: { onPlaceOrder?: PlaceOrderHandler }) {
+export function CheckoutView({ onPlaceOrder }: { onPlaceOrder?: PlaceOrderHandler }) {
   const cart = useCart();
   const router = useRouter();
-  const redirecting = cart.hydrated && cart.isEmpty;
+  const [placed, setPlaced] = useState(false);
+  // One key per checkout attempt. A retry after an error reuses it, so the
+  // server returns the same order instead of creating a duplicate.
+  const idempotencyKey = useRef<string | null>(null);
+  // Emptying the cart after a successful order must not trigger the empty-cart redirect.
+  const redirecting = cart.hydrated && cart.isEmpty && !placed;
+
+  const submitOrder: PlaceOrderHandler = async (_values, raw) => {
+    idempotencyKey.current ??= crypto.randomUUID();
+    let result: PlaceOrderResult;
+    try {
+      result = await placeOrder({
+        checkout: raw,
+        items: useCartStore.getState().items,
+        currency: useCurrencyStore.getState().currency,
+        idempotencyKey: idempotencyKey.current,
+      });
+    } catch {
+      showToast(NETWORK_ERROR, "error");
+      return;
+    }
+    if (!result.ok) {
+      showToast(result.error, "error");
+      return;
+    }
+    setPlaced(true);
+    idempotencyKey.current = null;
+    useCartStore.getState().clear();
+    router.push(`/order/${result.orderId}`);
+  };
 
   useEffect(() => {
     if (redirecting) router.replace("/cart");
@@ -71,7 +99,7 @@ export function CheckoutView({ onPlaceOrder = notSavedYet }: { onPlaceOrder?: Pl
           </section>
 
           <CheckoutForm
-            onPlaceOrder={onPlaceOrder}
+            onPlaceOrder={onPlaceOrder ?? submitOrder}
             totalLabel={formatMoney(cart.total, cart.currency)}
             blocked={cart.hasUnavailable}
           />

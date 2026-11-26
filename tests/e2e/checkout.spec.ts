@@ -55,7 +55,9 @@ test.describe("checkout", () => {
     await expect(page.getByText("Enter a 5-digit ZIP code, like 10001.")).toBeVisible();
   });
 
-  test("a valid Philippine order passes validation", async ({ page }) => {
+  test("a valid Philippine order is placed, the cart empties and the order page opens", async ({
+    page,
+  }) => {
     await seedCart(page, [
       { productId: "eb-pro", color: "White", quantity: 1 },
       { productId: "sp-mini", color: "Black", quantity: 1 },
@@ -75,7 +77,10 @@ test.describe("checkout", () => {
       .fill("Blue gate beside the sari-sari store");
     await placeOrder(page).click();
     await expect(page.getByRole("alert").filter({ hasText: "problem" })).toHaveCount(0);
-    await expect(page.getByText(/Your details look good/)).toBeVisible();
+    // Without Supabase keys the dev server keeps orders in memory (src/lib/order-store.ts).
+    await expect(page).toHaveURL(/\/order\/AMP-\d{4}-\d{6}$/, { timeout: 15_000 });
+    const savedCart = await page.evaluate(() => localStorage.getItem("amp-co-cart"));
+    expect(JSON.parse(savedCart ?? "{}").state?.items ?? []).toEqual([]);
   });
 
   test("fits a phone screen with no console errors", async ({ page }) => {
