@@ -28,6 +28,7 @@ export const EMPTY_CHECKOUT: CheckoutInput = {
   postalCode: "",
   notes: "",
   saveAddress: false,
+  extraInfo: "",
 };
 
 /** Field order for the error summary: the same order as on screen. */
@@ -165,6 +166,19 @@ export function CheckoutForm({ onPlaceOrder, totalLabel, blocked }: CheckoutForm
         </fieldset>
 
         <AddressFields />
+
+        {/* Anti-bot honeypot: off-screen, out of the tab order and hidden from assistive
+            technology. People never fill it; bots that fill every field do (see orders.ts). */}
+        <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+          <label htmlFor={fieldId("extraInfo")}>Leave this field empty</label>
+          <input
+            id={fieldId("extraInfo")}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register("extraInfo")}
+          />
+        </div>
 
         <Checkbox
           label="Save address for next time"

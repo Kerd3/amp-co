@@ -32,8 +32,14 @@ export function parseCartItems(value: unknown): CartItem[] | null {
     ) {
       return null;
     }
-    // Copy only the known fields, so anything extra a tamperer added is dropped.
-    items.push({ productId, color, quantity });
+    // Copy only the known fields, so anything extra a tamperer added is dropped. The same
+    // product and colour twice becomes one line (as the cart itself would store it).
+    const existing = items.find((item) => item.productId === productId && item.color === color);
+    if (existing) {
+      existing.quantity = Math.min(CART_LIMITS.maxQuantity, existing.quantity + quantity);
+    } else {
+      items.push({ productId, color, quantity });
+    }
   }
   return items;
 }

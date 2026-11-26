@@ -41,22 +41,27 @@ export function CheckoutView({ onPlaceOrder }: { onPlaceOrder?: PlaceOrderHandle
   const cart = useCart();
   const router = useRouter();
   const [placed, setPlaced] = useState(false);
-  // One key per checkout attempt. A retry after an error reuses it, so the
-  // server returns the same order instead of creating a duplicate.
-  const idempotencyKey = useRef<string | null>(null);
+  // One key per distinct order request. A retry of the same request (after a
+  // network error) reuses it, so the server returns the same order instead of
+  // a duplicate. If the cart, currency or form changed since, it is a new
+  // request and gets a new key, so the change is never silently dropped.
+  const attempt = useRef<{ key: string; fingerprint: string } | null>(null);
   // Emptying the cart after a successful order must not trigger the empty-cart redirect.
   const redirecting = cart.hydrated && cart.isEmpty && !placed;
 
   const submitOrder: PlaceOrderHandler = async (_values, raw) => {
-    idempotencyKey.current ??= crypto.randomUUID();
+    const request = {
+      checkout: raw,
+      items: useCartStore.getState().items,
+      currency: useCurrencyStore.getState().currency,
+    };
+    const fingerprint = JSON.stringify(request);
+    if (attempt.current?.fingerprint !== fingerprint) {
+      attempt.current = { key: crypto.randomUUID(), fingerprint };
+    }
     let result: PlaceOrderResult;
     try {
-      result = await placeOrder({
-        checkout: raw,
-        items: useCartStore.getState().items,
-        currency: useCurrencyStore.getState().currency,
-        idempotencyKey: idempotencyKey.current,
-      });
+      result = await placeOrder({ ...request, idempotencyKey: attempt.current.key });
     } catch {
       showToast(NETWORK_ERROR, "error");
       return;
@@ -66,7 +71,7 @@ export function CheckoutView({ onPlaceOrder }: { onPlaceOrder?: PlaceOrderHandle
       return;
     }
     setPlaced(true);
-    idempotencyKey.current = null;
+    attempt.current = null;
     useCartStore.getState().clear();
     // The private token in the link is what lets this shopper (and only them) see the order.
     router.push(orderPath(result.orderId, result.viewToken));

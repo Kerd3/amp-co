@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amp & Co. Tech Store
 
-## Getting Started
+A portfolio e-commerce store for an own-brand range of headphones, earbuds, wearables, speakers and accessories. It covers the whole shopping flow: browse, filter and sort, pick a colour, cart, cash-on-delivery checkout and an order confirmation, in four currencies (USD, PHP, EUR, GBP).
 
-First, run the development server:
+It is a portfolio project: the products are sample data and nothing is really sold or shipped.
+
+## Highlights
+
+- **Server-side order recalculation.** The browser sends only what the shopper chose (product, colour, quantity, currency) and the form. The server validates the form again with the same Zod schema, checks stock and recalculates every price, discount and shipping amount from the catalog.
+- **Stock owned by the database.** One Postgres function checks stock, reduces it and saves the order in a single transaction, so two shoppers cannot buy the same last unit.
+- **No duplicate orders.** Each checkout attempt carries an idempotency key, so a double click or a retry after a network error returns the same order. A changed cart gets a new key, so changes are never silently dropped.
+- **Private order links.** Order numbers count up, so the confirmation page also needs a random token from the checkout link; a wrong token looks exactly like a missing order.
+- **Prices with no flash.** Every price renders in all four currencies and CSS shows the selected one, set by a tiny script before the first paint.
+- **Accessible.** WCAG 2.1 AA checked with axe-core on every page at desktop and 360px, keyboard-tested mini cart and colour picker, focused error summary at checkout.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict), Tailwind CSS 4, Zustand, React Hook Form with Zod, libphonenumber-js, Supabase (Postgres), Vitest with Testing Library, Playwright with axe-core. Hosted on Vercel.
+
+## Getting started
+
+Developed and tested on Node.js 24.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Without Supabase keys the dev server keeps orders in memory (they are lost on restart), so the full checkout works straight away.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Saving real orders (Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a project at [supabase.com](https://supabase.com).
+2. In its SQL Editor, run the migrations in order: `supabase/migrations/0001_orders.sql`, `0002_order_view_token.sql`, `0003_stock.sql`.
+3. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from Project Settings > API. Never commit `.env.local`.
 
-## Learn More
+The service role key is only read on the server (`src/lib/order-store.ts`); Row Level Security is on with no policies, so the public cannot read or write orders or stock. A production build refuses to place orders without these keys rather than losing them.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command                       | What it does                                                       |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`                 | Development server                                                 |
+| `npm run build` / `npm start` | Production build and server                                        |
+| `npm run lint`                | ESLint                                                             |
+| `npm run typecheck`           | Next.js route types, then TypeScript                               |
+| `npm test`                    | Unit and component tests (Vitest)                                  |
+| `npm run test:e2e`            | End-to-end and accessibility tests (Playwright, desktop and 360px) |
+| `npm run format`              | Prettier                                                           |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/app            Routes: /, /shop, /product/[slug], /cart, /checkout, /order/[id], 404 pages
+src/components     UI by area: landing, shop, products, cart, checkout, order, layout, shared
+src/data           Product catalog and delivery countries
+src/lib            Money, catalog sorting, cart rules, validation, order creation and stores
+supabase           SQL migrations
+tests/e2e          Playwright tests, including the full flow in all four currencies
+docs               Spec, test plan, accessibility audit, image prompts
+design-system      Design tokens and rules
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [docs/SPEC.md](docs/SPEC.md): product spec and acceptance criteria
+- [docs/TEST-PLAN.md](docs/TEST-PLAN.md): every acceptance criterion mapped to its tests
+- [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md): WCAG audit, contrast table and Lighthouse results
+- [docs/IMAGE-PROMPTS.md](docs/IMAGE-PROMPTS.md): Google Flow prompts for the product photos
+- [design-system/amp-co/MASTER.md](design-system/amp-co/MASTER.md): colours, type and interaction rules
+
+## Production checklist
+
+- Run all three migrations and set both Supabase variables in Vercel (Preview and Production).
+- Add a **rate limit rule in the Vercel Firewall** for POST requests to `/checkout` (for example 10 per 10 minutes per IP). The app also has a honeypot field and a per-instance limit, but those are best effort; the firewall rule is the reliable layer.
+- Decide on Deployment Protection: previews are behind Vercel sign-in by default.
+- Measure the live site with PageSpeed Insights (local Lighthouse Performance was 80 to 88; see the audit).
+- Add the product photos from Google Flow to `public/images/` (placeholders show until then).
+
+## Known limitations
+
+- The storefront shows stock from the catalog file; the database is the authority at checkout, so a product can look available and then be refused if it sold out.
+- No accounts, online payments, emails, admin panel or real shipping (out of scope for version 1; see the spec).
+- A full script Content Security Policy is not set yet; the current one only blocks embedding the site in other pages.

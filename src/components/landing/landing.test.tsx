@@ -78,12 +78,17 @@ describe("FeaturedProducts", () => {
 
   it(`shows the first ${FEATURED_LIMIT} products with All selected`, () => {
     render(<FeaturedProducts items={items} />);
-    expect(screen.getByRole("button", { name: "All 11 products" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "All products" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
     expect(productNames()).toHaveLength(FEATURED_LIMIT);
     expect(screen.getByRole("status")).toHaveTextContent(`Showing ${FEATURED_LIMIT} products`);
+    // A curated selection, so the All pill shows no count (category pills do).
+    expect(screen.getByRole("button", { name: "All products" })).toHaveTextContent(/^All$/);
+    expect(screen.getByRole("button", { name: "Speakers 2 products" })).toHaveTextContent(
+      "Speakers 2",
+    );
   });
 
   it("filters by category without a reload and announces the result", async () => {
@@ -94,7 +99,7 @@ describe("FeaturedProducts", () => {
       "aria-pressed",
       "true",
     );
-    expect(screen.getByRole("button", { name: "All 11 products" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "All products" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );

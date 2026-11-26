@@ -8,17 +8,32 @@ import { getProductById } from "@/data/products";
 import { priceCart } from "./cart";
 import { CURRENCIES } from "./money";
 import type { CartItem, Order, Product } from "./types";
-import { cartItemsSchema, checkoutSchema } from "./validation";
+import { HONEYPOT_FIELD, cartItemsSchema, checkoutSchema } from "./validation";
 
 export type NewOrder = Omit<Order, "id" | "createdAt" | "status"> & { idempotencyKey: string };
 
 /** An order as stored, with the private token that unlocks its confirmation page. */
 export type StoredOrder = Order & { viewToken: string };
 
+/**
+ * Thrown by an order store when its stock (the authority at checkout) cannot
+ * cover a line, for example because another shopper bought the last unit.
+ */
+export class OutOfStockError extends Error {
+  constructor(
+    readonly productId: string,
+    readonly color: string,
+  ) {
+    super(`Not enough stock for ${productId} (${color})`);
+    this.name = "OutOfStockError";
+  }
+}
+
 export type OrderStore = {
   /**
    * Saves an order and returns its id and private view token. Saving the same
    * idempotency key twice returns the first order instead of creating a second.
+   * Stock is reduced in the same step; throws OutOfStockError when it runs out.
    */
   insert(order: NewOrder): Promise<{ id: string; viewToken: string; created: boolean }>;
   get(id: string): Promise<StoredOrder | null>;
@@ -40,6 +55,8 @@ export const ORDER_ERRORS = {
   badRequest: "Something went wrong with your order. Refresh the page and try again.",
   invalidDetails: "Some of your details need another look. Check the form and try again.",
   storeFailed: "We couldn't place your order right now. Please try again in a moment.",
+  tooManyAttempts:
+    "Too many order attempts from your connection. Please wait a few minutes and try again.",
 } as const;
 
 type Lookup = (productId: string) => Product | undefined;
@@ -78,6 +95,12 @@ export async function createOrder(
 ): Promise<PlaceOrderResult> {
   const request = placeOrderInputSchema.safeParse(input);
   if (!request.success) return { ok: false, error: ORDER_ERRORS.badRequest };
+
+  // Honeypot: a field people never see. Bots that fill every input fill it too.
+  const trap = (request.data.checkout as { [HONEYPOT_FIELD]?: unknown } | null)?.[HONEYPOT_FIELD];
+  if (typeof trap === "string" && trap.trim() !== "") {
+    return { ok: false, error: ORDER_ERRORS.badRequest };
+  }
 
   const checkout = checkoutSchema.safeParse(request.data.checkout);
   if (!checkout.success) {
@@ -119,6 +142,14 @@ export async function createOrder(
     const { id, viewToken } = await store.insert(order);
     return { ok: true, orderId: id, viewToken };
   } catch (error) {
+    if (error instanceof OutOfStockError) {
+      const product = lookup(error.productId);
+      const name = product ? `${product.name} (${error.color})` : "An item in your cart";
+      return {
+        ok: false,
+        error: `${name} just sold out, or there aren't enough left. Update your cart to continue.`,
+      };
+    }
     console.error("Saving the order failed", error);
     return { ok: false, error: ORDER_ERRORS.storeFailed };
   }

@@ -89,4 +89,30 @@ describe("placing an order", () => {
     );
     expect(push).toHaveBeenCalledWith("/order/AMP-2026-000002?token=tok-2");
   });
+
+  it("uses a new key when the cart, currency or form changed after a failed attempt", async () => {
+    const user = userEvent.setup();
+    placeOrder.mockRejectedValue(new TypeError("Failed to fetch"));
+    await fillAndSubmit(user);
+    const keys = () => placeOrder.mock.calls.map((call) => call[0].idempotencyKey);
+
+    // Cart changed: a different order, so it must not reuse the first key.
+    act(() => {
+      useCartStore.setState({ items: [{ productId: "ac-cable", color: "Black", quantity: 3 }] });
+    });
+    await user.click(screen.getByRole("button", { name: /Place order/ }));
+    // Currency changed.
+    act(() => {
+      useCurrencyStore.setState({ currency: "GBP" });
+    });
+    await user.click(screen.getByRole("button", { name: /Place order/ }));
+    // Form changed.
+    await user.type(screen.getByRole("textbox", { name: /Landmark/ }), "Blue gate");
+    await user.click(screen.getByRole("button", { name: /Place order/ }));
+    // Nothing changed: the same request may reuse its key.
+    await user.click(screen.getByRole("button", { name: /Place order/ }));
+
+    expect(new Set(keys().slice(0, 4)).size).toBe(4);
+    expect(keys()[4]).toBe(keys()[3]);
+  });
 });

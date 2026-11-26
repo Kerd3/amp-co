@@ -23,7 +23,11 @@ export const FEATURED_LIMIT = 8;
 export function FeaturedProducts({ items }: { items: ProductCardData[] }) {
   const [filter, setFilter] = useState<CategoryFilter>("all");
 
-  const options = categoryFilterOptions(items.map((item) => item.product));
+  // "All" shows a curated selection (FEATURED_LIMIT), so it carries no count; the
+  // category pills show their full counts, since each category shows every product.
+  const options = categoryFilterOptions(items.map((item) => item.product)).map((option) =>
+    option.id === "all" ? { ...option, count: undefined } : option,
+  );
   const visible =
     filter === "all"
       ? items.slice(0, FEATURED_LIMIT)

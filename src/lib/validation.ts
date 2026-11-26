@@ -26,6 +26,9 @@ export const cartItemsSchema = z
 /* Checkout. Used in the browser now and again on the server in step 10.    */
 /* ------------------------------------------------------------------------ */
 
+/** Hidden anti-bot field on the checkout form; people leave it empty (see orders.ts). */
+export const HONEYPOT_FIELD = "extraInfo";
+
 const US_STATE_CODES = new Set<string>(US_STATES.map(([code]) => code));
 
 const POSTAL_PATTERNS: Record<string, { pattern: RegExp; message: string }> = {
@@ -84,6 +87,9 @@ export const checkoutSchema = z
     postalCode: z.string().trim().min(1, { error: "Enter your postal code." }),
     notes: optionalText(200, "Delivery notes must be 200 characters or fewer."),
     saveAddress: z.boolean().optional(),
+    // Honeypot (HONEYPOT_FIELD). Allowed here so the form can register it; the server
+    // rejects any order where it is filled in, and it never reaches the saved order.
+    extraInfo: z.string().max(200).optional(),
   })
   .superRefine((values, ctx) => {
     const { country } = values;

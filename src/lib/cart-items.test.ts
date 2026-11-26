@@ -28,6 +28,24 @@ describe("parseCartItems", () => {
     expect(parseCartItems(value)).toBeNull();
   });
 
+  it("merges repeated lines for the same product and colour", () => {
+    expect(
+      parseCartItems([
+        { productId: "sp-mini", color: "Blue", quantity: 1 },
+        { productId: "sp-mini", color: "White", quantity: 1 },
+        { productId: "sp-mini", color: "Blue", quantity: 2 },
+      ]),
+    ).toEqual([
+      { productId: "sp-mini", color: "Blue", quantity: 3 },
+      { productId: "sp-mini", color: "White", quantity: 1 },
+    ]);
+  });
+
+  it("keeps a merged quantity within the limit", () => {
+    const big = { ...ok, quantity: CART_LIMITS.maxQuantity };
+    expect(parseCartItems([big, big])).toEqual([{ ...ok, quantity: CART_LIMITS.maxQuantity }]);
+  });
+
   it("agrees with the server's Zod schema", () => {
     const samples: unknown[] = [
       [ok],

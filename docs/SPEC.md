@@ -105,7 +105,7 @@ Checkout rules:
 - The order summary shows items, subtotal, shipping, discount and the **amount to pay on delivery**.
 - A clear notice says "Pay with cash when your order arrives. Please prepare the exact amount."
 - The Place order button is disabled while submitting, so one click places one order.
-- After placing, the cart empties and the shopper lands on the confirmation page with an order number like `VLT-2026-000123`.
+- After placing, the cart empties and the shopper lands on the confirmation page with an order number like `AMP-2026-000123`. The confirmation link also carries a private token, because order numbers are easy to guess.
 - Order status starts as **Pending confirmation**. Later statuses: Confirmed, Shipped, Delivered, Cancelled.
 
 ## Data model and components
@@ -129,7 +129,7 @@ type Product = {
 type CartItem = { productId: string; color: string; quantity: number };
 
 type Order = {
-  id: string; // VLT-2026-000123
+  id: string; // AMP-2026-000123
   createdAt: string; currency: Currency;
   items: { productId: string; name: string; color: string; quantity: number; unitPrice: number }[];
   subtotal: number; shipping: number; discount: number; total: number;
@@ -170,7 +170,7 @@ The recommended stack is Next.js with a small database for orders. That shows fu
 Architecture rules:
 
 - **The server recalculates every order.** It looks up prices from the product data and ignores any price sent by the browser.
-- The server checks stock before saving an order and rejects quantities above stock.
+- The server checks stock before saving an order and rejects quantities above stock. The database owns stock: checking it, reducing it and saving the order happen in one transaction (`place_order`), so two shoppers cannot buy the same last unit.
 - Supabase keys live in `.env.local` and Vercel environment settings, never in code or in AI prompts.
 - Orders can only be inserted from the server; the public cannot read the orders table.
 

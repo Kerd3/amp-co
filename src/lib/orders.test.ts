@@ -287,3 +287,23 @@ describe("getOrderForView", () => {
     expect(orderPath("AMP-2026-000001", KEY)).toBe(`/order/AMP-2026-000001?token=${KEY}`);
   });
 });
+
+describe("honeypot", () => {
+  it("rejects an order when the hidden field is filled in", async () => {
+    const store = createMemoryOrderStore();
+    const result = await createOrder(
+      request({ checkout: { ...checkout, extraInfo: "http://spam.example" } }),
+      store,
+    );
+    expect(result).toEqual({ ok: false, error: ORDER_ERRORS.badRequest });
+    expect(await store.get(formatOrderNumber(1))).toBeNull();
+  });
+
+  it("accepts an order when the hidden field is empty", async () => {
+    const result = await createOrder(
+      request({ checkout: { ...checkout, extraInfo: "" } }),
+      createMemoryOrderStore(),
+    );
+    expect(result.ok).toBe(true);
+  });
+});

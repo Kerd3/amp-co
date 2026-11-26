@@ -1,10 +1,7 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import type { NewOrder, OrderStore, StoredOrder } from "./orders";
+import { OutOfStockError, type NewOrder, type OrderStore, type StoredOrder } from "./orders";
 import type { Order } from "./types";
-
-/** Postgres error code for a unique constraint violation. */
-const UNIQUE_VIOLATION = "23505";
 
 type OrderRow = {
   id: string;
@@ -73,26 +70,20 @@ export function createSupabaseOrderStore(url: string, serviceRoleKey: string): O
 
   return {
     async insert(order) {
+      // place_order() (migration 0003) checks and reduces stock and saves the order in one
+      // transaction, and returns the existing order for a repeated idempotency key.
       const { data, error } = await supabase
-        .from("orders")
-        .insert(toRow(order))
-        .select("id, view_token")
-        .single<{ id: string; view_token: string }>();
+        .rpc("place_order", { p_order: toRow(order) })
+        .single<{ order_id: string; order_view_token: string; was_created: boolean }>();
 
-      if (!error) return { id: data.id, viewToken: data.view_token, created: true };
-
-      // Same checkout submitted twice: return the order that already exists.
-      if (error.code === UNIQUE_VIOLATION) {
-        const existing = await supabase
-          .from("orders")
-          .select("id, view_token")
-          .eq("idempotency_key", order.idempotencyKey)
-          .single<{ id: string; view_token: string }>();
-        if (!existing.error) {
-          return { id: existing.data.id, viewToken: existing.data.view_token, created: false };
+      if (error) {
+        if (error.message.includes("insufficient_stock")) {
+          const [productId = "", color = ""] = (error.details ?? "").split(":");
+          throw new OutOfStockError(productId, color);
         }
+        throw new Error(`Supabase place_order failed: ${error.message}`);
       }
-      throw new Error(`Supabase insert failed: ${error.message}`);
+      return { id: data.order_id, viewToken: data.order_view_token, created: data.was_created };
     },
 
     async get(id) {
