@@ -43,7 +43,12 @@ export function FieldShell({
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-medium text-foreground">
         {label}
-        {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
+        {optional && (
+          <>
+            {" "}
+            <span className="font-normal text-muted-foreground">(optional)</span>
+          </>
+        )}
       </label>
       {children}
       {hint && (
