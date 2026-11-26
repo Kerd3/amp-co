@@ -51,3 +51,13 @@ export function sortProducts(
   };
   return [...products].sort(compare[sort]);
 }
+
+/**
+ * Order for the landing page's featured products: in-stock products with a
+ * badge (featured, bestseller, new) first, then the rest newest first, and
+ * sold-out products last.
+ */
+export function featuredOrder(products: readonly Product[]): Product[] {
+  const rank = (p: Product) => (!hasStock(p) ? 2 : p.badge ? 0 : 1);
+  return [...products].sort((a, b) => rank(a) - rank(b) || byNewest(a, b));
+}

@@ -48,9 +48,14 @@ describe("Footer", () => {
     render(<Footer />);
     const shopNav = screen.getByRole("navigation", { name: "Shop" });
     expect(within(shopNav).getByRole("link", { name: "Cart" })).toHaveAttribute("href", "/cart");
-    expect(screen.getByText("Pay with cash on delivery")).toBeInTheDocument();
-    expect(screen.getByText("1-year warranty on every product")).toBeInTheDocument();
-    expect(screen.getByText("30-day returns")).toBeInTheDocument();
+    for (const title of [
+      "Free shipping",
+      "Cash on delivery",
+      "1-year warranty",
+      "30-day returns",
+    ]) {
+      expect(screen.getByText(title)).toBeInTheDocument();
+    }
   });
 
   it("shows the free-shipping threshold in every currency for the CSS switch", () => {

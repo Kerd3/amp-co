@@ -1,24 +1,7 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { Price } from "@/components/products/Price";
-import { BanknoteIcon, RotateCcwIcon, ShieldCheckIcon, TruckIcon } from "@/components/shared/icons";
-import { FREE_SHIPPING_THRESHOLD, RETURN_DAYS, WARRANTY_YEARS } from "@/lib/shop-rules";
+import { PROMISES } from "@/components/shared/promises";
 import { Logo } from "./Logo";
 import { SHOP_LINKS } from "./nav-links";
-
-const PROMISES: { icon: typeof TruckIcon; text: ReactNode }[] = [
-  {
-    icon: TruckIcon,
-    text: (
-      <>
-        Free shipping on orders of <Price amount={FREE_SHIPPING_THRESHOLD} /> or more
-      </>
-    ),
-  },
-  { icon: BanknoteIcon, text: "Pay with cash on delivery" },
-  { icon: ShieldCheckIcon, text: `${WARRANTY_YEARS}-year warranty on every product` },
-  { icon: RotateCcwIcon, text: `${RETURN_DAYS}-day returns` },
-];
 
 const linkClasses =
   "inline-flex min-h-11 items-center rounded-md text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:min-h-9";
@@ -55,10 +38,13 @@ export function Footer() {
         <div>
           <h2 className="font-heading text-sm font-semibold text-foreground">Our promise</h2>
           <ul className="mt-4 flex flex-col gap-3">
-            {PROMISES.map(({ icon: Icon, text }, index) => (
-              <li key={index} className="flex items-start gap-3 text-sm text-muted-foreground">
+            {PROMISES.map(({ icon: Icon, title, detail }) => (
+              <li key={title} className="flex items-start gap-3 text-sm">
                 <Icon className="size-5 shrink-0 text-foreground" />
-                <span>{text}</span>
+                <span>
+                  <span className="font-medium text-foreground">{title}</span>
+                  <span className="text-muted-foreground">: {detail}</span>
+                </span>
               </li>
             ))}
           </ul>

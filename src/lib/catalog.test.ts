@@ -4,6 +4,7 @@ import {
   DEFAULT_SORT,
   SORT_OPTIONS,
   effectivePrice,
+  featuredOrder,
   hasStock,
   isSortId,
   sortProducts,
@@ -158,5 +159,34 @@ describe("sort options", () => {
     expect(isSortId("name-asc")).toBe(true);
     expect(isSortId("popular")).toBe(false);
     expect(isSortId(undefined)).toBe(false);
+  });
+});
+
+describe("featuredOrder", () => {
+  it("puts badged products first, then newest, with sold-out products last", () => {
+    expect(ids(featuredOrder(PRODUCTS))).toEqual([
+      "sp-mini",
+      "wr-watch",
+      "hp-studio",
+      "eb-pro",
+      "sp-tower",
+      "hp-lite",
+      "eb-basic",
+      "ac-charger",
+      "ac-powerbank",
+      "ac-cable",
+      "wr-band",
+    ]);
+  });
+
+  it("does not lift a sold-out product just because it has a badge", () => {
+    const soldOutNew = fixture({
+      id: "sold-new",
+      name: "Sold New",
+      badge: "new",
+      colors: [{ name: "Black", hex: "#111827", stock: 0, images: [] }],
+    });
+    const plain = fixture({ id: "plain", name: "Plain" });
+    expect(ids(featuredOrder([soldOutNew, plain]))).toEqual(["plain", "sold-new"]);
   });
 });

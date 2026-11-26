@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "inverse";
 type Size = "md" | "lg";
 
 type StyleOptions = {
@@ -15,6 +15,8 @@ const VARIANTS: Record<Variant, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary/85",
   secondary: "border border-input-border bg-card text-foreground hover:bg-muted",
   ghost: "text-foreground hover:bg-muted",
+  /** Light button for dark panels such as the promo banner. */
+  inverse: "bg-card text-foreground hover:bg-muted",
 };
 
 const SIZES: Record<Size, string> = {
