@@ -34,8 +34,7 @@ export function Header() {
 
         <div className="order-2 ml-auto flex items-center gap-2 py-1.5 lg:order-3 lg:py-0">
           <CurrencySelector />
-          {/* Count comes from the cart store in build step 8. */}
-          <CartButton count={0} />
+          <CartButton />
         </div>
       </div>
     </header>

@@ -3,6 +3,7 @@ import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getProductById } from "@/data/products";
+import { useCartStore } from "@/lib/cart-store";
 import { useToastStore } from "@/lib/toast-store";
 import type { Product } from "@/lib/types";
 import { ProductView } from "./ProductView";
@@ -120,11 +121,35 @@ describe("ProductView", () => {
     expect(onAdd).toHaveBeenCalledWith({ productId: "hp-studio", color: "Blue", quantity: 2 });
   });
 
-  it("says the cart is not ready yet when no handler is passed", async () => {
+  it("adds to the cart store and opens the mini cart by default", async () => {
     const user = userEvent.setup();
+    useCartStore.setState({ items: [], miniCartOpen: false });
     render(<ProductView product={studio} categoryName="Headphones" images={noImages(studio)} />);
+    await user.click(screen.getByRole("button", { name: "Increase quantity" }));
     await user.click(addButton());
-    expect(useToastStore.getState().toasts[0]?.message).toMatch(/nothing was added yet/);
+    expect(useCartStore.getState().items).toEqual([
+      { productId: "hp-studio", color: "Black", quantity: 2 },
+    ]);
+    expect(useCartStore.getState().miniCartOpen).toBe(true);
+    expect(useToastStore.getState().toasts).toEqual([]);
+  });
+
+  it("explains when the cart already holds all the stock", async () => {
+    const user = userEvent.setup();
+    // The real catalog has 3 Blue Studio headphones; the cart already holds all 3.
+    useCartStore.setState({
+      items: [{ productId: "hp-studio", color: "Blue", quantity: 3 }],
+      miniCartOpen: false,
+    });
+    const real = getProductById("hp-studio")!;
+    render(<ProductView product={real} categoryName="Headphones" images={noImages(real)} />);
+    await user.click(screen.getByRole("radio", { name: "Blue" }));
+    await user.click(addButton());
+    expect(useCartStore.getState().items[0].quantity).toBe(3);
+    expect(useCartStore.getState().miniCartOpen).toBe(false);
+    expect(useToastStore.getState().toasts[0]?.message).toBe(
+      "Your cart already has all we have in stock of this colour.",
+    );
   });
 });
 

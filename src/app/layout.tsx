@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { MiniCart } from "@/components/cart/MiniCart";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ImageManifestProvider } from "@/components/shared/ImageManifest";
 import { InlineScript } from "@/components/shared/InlineScript";
 import { StoreHydrator } from "@/components/shared/StoreHydrator";
 import { Toaster } from "@/components/shared/Toaster";
 import { CURRENCY_INIT_SCRIPT } from "@/lib/currency-script";
+import { PRODUCTS } from "@/data/products";
 import { DEFAULT_CURRENCY } from "@/lib/money";
+import { productImageManifest } from "@/lib/public-images";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -44,13 +48,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <StoreHydrator />
-        <Header />
-        <main id="main" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
-          {children}
-        </main>
-        <Footer />
-        <Toaster />
+        <ImageManifestProvider manifest={productImageManifest(PRODUCTS)}>
+          <StoreHydrator />
+          <Header />
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+          <MiniCart />
+          <Toaster />
+        </ImageManifestProvider>
       </body>
     </html>
   );

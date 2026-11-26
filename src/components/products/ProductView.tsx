@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/shared/Button";
 import { ShoppingBagIcon } from "@/components/shared/icons";
 import { PROMISES } from "@/components/shared/promises";
+import { useCartStore } from "@/lib/cart-store";
 import { clampQuantity, defaultColor } from "@/lib/product-page";
 import { showToast } from "@/lib/toast-store";
 import type { Product } from "@/lib/types";
@@ -21,19 +22,31 @@ type ProductViewProps = {
   categoryName: string;
   /** Resolved image paths per colour name, one per view; null when missing. */
   images: Record<string, (string | null)[]>;
-  /** Wired to the cart store in build step 8. */
+  /** Defaults to the cart store; tests can pass their own. */
   onAddToCart?: (request: AddToCartRequest) => void;
 };
 
-const notYetAvailable = () =>
-  showToast("The cart arrives in the next update, so nothing was added yet.", "info");
+/** Adds to the cart, opens the mini cart, and explains when stock limits the quantity. */
+function addToCartAndOpen(request: AddToCartRequest) {
+  const { add, openMiniCart } = useCartStore.getState();
+  const result = add(request);
+  if (result.added > 0) openMiniCart();
+  if (result.capped) {
+    showToast(
+      result.added > 0
+        ? `Only ${result.added} more could be added: your cart now has all we have in stock.`
+        : "Your cart already has all we have in stock of this colour.",
+      "info",
+    );
+  }
+}
 
 /** Gallery plus the buy box: colour, stock, quantity and Add to cart. */
 export function ProductView({
   product,
   categoryName,
   images,
-  onAddToCart = notYetAvailable,
+  onAddToCart = addToCartAndOpen,
 }: ProductViewProps) {
   const [colorName, setColorName] = useState(() => defaultColor(product).name);
   const [quantity, setQuantity] = useState(1);

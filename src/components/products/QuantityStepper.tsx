@@ -9,6 +9,10 @@ type QuantityStepperProps = {
   onChange: (quantity: number) => void;
   disabled?: boolean;
   label?: string;
+  /** Keeps the label for screen readers only, for compact cart rows. */
+  hideLabel?: boolean;
+  /** Names the item on the +/- buttons when several steppers share a page. */
+  itemName?: string;
 };
 
 const stepButton =
@@ -21,7 +25,10 @@ export function QuantityStepper({
   onChange,
   disabled = false,
   label = "Quantity",
+  hideLabel = false,
+  itemName,
 }: QuantityStepperProps) {
+  const suffix = itemName ? ` of ${itemName}` : "";
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
 
@@ -32,13 +39,13 @@ export function QuantityStepper({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-foreground">
+      <label htmlFor={id} className={hideLabel ? "sr-only" : "text-sm font-medium text-foreground"}>
         {label}
       </label>
       <div className="inline-flex w-fit items-center overflow-hidden rounded-lg border border-input-border bg-card">
         <button
           type="button"
-          aria-label="Decrease quantity"
+          aria-label={`Decrease quantity${suffix}`}
           disabled={disabled || value <= 1}
           onClick={() => onChange(clampQuantity(value - 1, max))}
           className={stepButton}
@@ -62,7 +69,7 @@ export function QuantityStepper({
         />
         <button
           type="button"
-          aria-label="Increase quantity"
+          aria-label={`Increase quantity${suffix}`}
           disabled={disabled || value >= max}
           onClick={() => onChange(clampQuantity(value + 1, max))}
           className={stepButton}

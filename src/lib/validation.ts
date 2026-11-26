@@ -11,3 +11,14 @@ export const emailSchema = z
 export const newsletterSchema = z.object({ email: emailSchema });
 
 export type NewsletterValues = z.infer<typeof newsletterSchema>;
+
+/** Shape of a saved cart. Anything else in localStorage is treated as tampered. */
+export const cartItemsSchema = z
+  .array(
+    z.object({
+      productId: z.string().min(1).max(64),
+      color: z.string().min(1).max(32),
+      quantity: z.number().int().min(1).max(999),
+    }),
+  )
+  .max(50);
