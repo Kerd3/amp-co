@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { PRODUCTS } from "@/data/products";
+import { CATEGORIES, PRODUCTS } from "@/data/products";
 import {
+  CATEGORY_IDS,
   DEFAULT_SORT,
+  browseProducts,
+  isCategory,
+  parseShopQuery,
+  shopQueryString,
   SORT_OPTIONS,
   effectivePrice,
   featuredOrder,
@@ -188,5 +193,54 @@ describe("featuredOrder", () => {
     });
     const plain = fixture({ id: "plain", name: "Plain" });
     expect(ids(featuredOrder([soldOutNew, plain]))).toEqual(["plain", "sold-new"]);
+  });
+});
+
+describe("shop query", () => {
+  const params = (query: string) => new URLSearchParams(query);
+
+  it("keeps CATEGORY_IDS in step with the catalog categories", () => {
+    expect([...CATEGORY_IDS]).toEqual(CATEGORIES.map((c) => c.id));
+  });
+
+  it("defaults to all products, newest first", () => {
+    expect(parseShopQuery(params(""))).toEqual({ category: "all", sort: "newest" });
+  });
+
+  it("reads a valid category and sort", () => {
+    expect(parseShopQuery(params("category=speakers&sort=price-desc"))).toEqual({
+      category: "speakers",
+      sort: "price-desc",
+    });
+  });
+
+  it.each(["category=laptops", "category=Speakers", "sort=popular", "category=&sort="])(
+    "ignores unknown values in %s",
+    (query) => {
+      const result = parseShopQuery(params(query));
+      expect(isCategory(result.category) || result.category === "all").toBe(true);
+      expect(isSortId(result.sort)).toBe(true);
+    },
+  );
+
+  it("builds a short query string, leaving out defaults", () => {
+    expect(shopQueryString({ category: "all", sort: "newest" })).toBe("");
+    expect(shopQueryString({ category: "earbuds", sort: "newest" })).toBe("?category=earbuds");
+    expect(shopQueryString({ category: "all", sort: "name-asc" })).toBe("?sort=name-asc");
+    expect(shopQueryString({ category: "earbuds", sort: "price-asc" })).toBe(
+      "?category=earbuds&sort=price-asc",
+    );
+  });
+
+  it("round-trips through the URL", () => {
+    const query = { category: "wearables", sort: "in-stock" } as const;
+    expect(parseShopQuery(params(shopQueryString(query)))).toEqual(query);
+  });
+
+  it("filters by category and then sorts", () => {
+    expect(
+      ids(browseProducts(PRODUCTS, { category: "accessories", sort: "price-asc" }, "USD")),
+    ).toEqual(["ac-cable", "ac-charger", "ac-powerbank"]);
+    expect(browseProducts(PRODUCTS, { category: "all", sort: "newest" }, "USD")).toHaveLength(11);
   });
 });

@@ -28,14 +28,12 @@ export function CategoryGrid({ categories }: { categories: CategoryTile[] }) {
             </div>
             <Link
               href={`/shop?category=${category.id}`}
+              aria-label={`${category.name}, ${category.count} ${category.count === 1 ? "product" : "products"}`}
               className="mt-3 flex flex-col rounded-sm font-medium text-foreground decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
             >
               {category.name}
-              <span aria-hidden="true" className="text-sm font-normal text-muted-foreground">
+              <span className="text-sm font-normal text-muted-foreground">
                 {category.count} {category.count === 1 ? "product" : "products"}
-              </span>
-              <span className="sr-only">
-                , {category.count} {category.count === 1 ? "product" : "products"}
               </span>
             </Link>
           </li>

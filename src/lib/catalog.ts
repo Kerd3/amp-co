@@ -1,5 +1,5 @@
 import type { Currency } from "./money";
-import type { Product } from "./types";
+import type { Category, Product } from "./types";
 
 export const SORT_OPTIONS = [
   { id: "newest", label: "Newest" },
@@ -60,4 +60,52 @@ export function sortProducts(
 export function featuredOrder(products: readonly Product[]): Product[] {
   const rank = (p: Product) => (!hasStock(p) ? 2 : p.badge ? 0 : 1);
   return [...products].sort((a, b) => rank(a) - rank(b) || byNewest(a, b));
+}
+
+export const CATEGORY_IDS: readonly Category[] = [
+  "headphones",
+  "earbuds",
+  "wearables",
+  "speakers",
+  "accessories",
+];
+
+export function isCategory(value: unknown): value is Category {
+  return (CATEGORY_IDS as readonly unknown[]).includes(value);
+}
+
+export type CategoryFilter = "all" | Category;
+
+export type ShopQuery = { category: CategoryFilter; sort: SortId };
+
+type ParamsLike = { get(name: string): string | null };
+
+/** Reads /shop?category=&sort= and falls back to the defaults for missing or unknown values. */
+export function parseShopQuery(params: ParamsLike): ShopQuery {
+  const category = params.get("category");
+  const sort = params.get("sort");
+  return {
+    category: isCategory(category) ? category : "all",
+    sort: isSortId(sort) ? sort : DEFAULT_SORT,
+  };
+}
+
+/** Builds the query string for /shop, leaving out default values ("" when both are defaults). */
+export function shopQueryString({ category, sort }: ShopQuery): string {
+  const params = new URLSearchParams();
+  if (category !== "all") params.set("category", category);
+  if (sort !== DEFAULT_SORT) params.set("sort", sort);
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
+/** Filters by category, then sorts. Returns a new array. */
+export function browseProducts(
+  products: readonly Product[],
+  { category, sort }: ShopQuery,
+  currency: Currency,
+): Product[] {
+  const inCategory =
+    category === "all" ? products : products.filter((product) => product.category === category);
+  return sortProducts(inCategory, sort, currency);
 }

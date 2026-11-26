@@ -21,7 +21,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Amp & Co.",
+  title: { default: "Amp & Co.", template: "%s | Amp & Co." },
   description: "Headphones, earbuds, wearables, speakers and accessories from Amp & Co.",
 };
 
