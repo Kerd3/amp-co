@@ -7,7 +7,7 @@ import { useCart } from "@/components/cart/useCart";
 import { useCartStore } from "@/lib/cart-store";
 import { useCurrencyStore } from "@/lib/currency-store";
 import { formatMoney } from "@/lib/money";
-import type { PlaceOrderResult } from "@/lib/orders";
+import { orderPath, type PlaceOrderResult } from "@/lib/orders";
 import { showToast } from "@/lib/toast-store";
 import { CheckoutForm, type PlaceOrderHandler } from "./CheckoutForm";
 import { OrderSummary } from "./OrderSummary";
@@ -68,7 +68,8 @@ export function CheckoutView({ onPlaceOrder }: { onPlaceOrder?: PlaceOrderHandle
     setPlaced(true);
     idempotencyKey.current = null;
     useCartStore.getState().clear();
-    router.push(`/order/${result.orderId}`);
+    // The private token in the link is what lets this shopper (and only them) see the order.
+    router.push(orderPath(result.orderId, result.viewToken));
   };
 
   useEffect(() => {

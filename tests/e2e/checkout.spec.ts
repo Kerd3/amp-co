@@ -78,7 +78,9 @@ test.describe("checkout", () => {
     await placeOrder(page).click();
     await expect(page.getByRole("alert").filter({ hasText: "problem" })).toHaveCount(0);
     // Without Supabase keys the dev server keeps orders in memory (src/lib/order-store.ts).
-    await expect(page).toHaveURL(/\/order\/AMP-\d{4}-\d{6}$/, { timeout: 15_000 });
+    await expect(page).toHaveURL(/\/order\/AMP-\d{4}-\d{6}\?token=[0-9a-f-]{36}$/, {
+      timeout: 15_000,
+    });
     const savedCart = await page.evaluate(() => localStorage.getItem("amp-co-cart"));
     expect(JSON.parse(savedCart ?? "{}").state?.items ?? []).toEqual([]);
   });

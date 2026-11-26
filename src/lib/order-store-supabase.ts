@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import type { NewOrder, OrderStore } from "./orders";
+import type { NewOrder, OrderStore, StoredOrder } from "./orders";
 import type { Order } from "./types";
 
 /** Postgres error code for a unique constraint violation. */
@@ -20,9 +20,13 @@ type OrderRow = {
   payment_method: "COD";
   status: Order["status"];
   idempotency_key: string;
+  view_token: string;
 };
 
-export function toRow(order: NewOrder): Omit<OrderRow, "id" | "created_at" | "status"> {
+/** Columns the server writes; id, created_at, status and view_token come from database defaults. */
+export function toRow(
+  order: NewOrder,
+): Omit<OrderRow, "id" | "created_at" | "status" | "view_token"> {
   return {
     currency: order.currency,
     items: order.items,
@@ -37,7 +41,7 @@ export function toRow(order: NewOrder): Omit<OrderRow, "id" | "created_at" | "st
   };
 }
 
-export function fromRow(row: OrderRow): Order {
+export function fromRow(row: Omit<OrderRow, "idempotency_key">): StoredOrder {
   return {
     id: row.id,
     createdAt: row.created_at,
@@ -51,36 +55,42 @@ export function fromRow(row: OrderRow): Order {
     address: row.address,
     paymentMethod: row.payment_method,
     status: row.status,
+    viewToken: row.view_token,
   };
 }
+
+const VIEW_COLUMNS =
+  "id, created_at, currency, items, subtotal, shipping, discount, total, customer, address, payment_method, status, view_token";
 
 /**
  * Orders in Supabase, using the service role key. That key bypasses Row Level
  * Security, so this module must only ever run on the server ("server-only").
  */
-export function createSupabaseOrderStore(url: string, serviceRoleKey: string) {
+export function createSupabaseOrderStore(url: string, serviceRoleKey: string): OrderStore {
   const supabase = createClient(url, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const store: OrderStore & { get(id: string): Promise<Order | null> } = {
+  return {
     async insert(order) {
       const { data, error } = await supabase
         .from("orders")
         .insert(toRow(order))
-        .select("id")
-        .single<{ id: string }>();
+        .select("id, view_token")
+        .single<{ id: string; view_token: string }>();
 
-      if (!error) return { id: data.id, created: true };
+      if (!error) return { id: data.id, viewToken: data.view_token, created: true };
 
       // Same checkout submitted twice: return the order that already exists.
       if (error.code === UNIQUE_VIOLATION) {
         const existing = await supabase
           .from("orders")
-          .select("id")
+          .select("id, view_token")
           .eq("idempotency_key", order.idempotencyKey)
-          .single<{ id: string }>();
-        if (!existing.error) return { id: existing.data.id, created: false };
+          .single<{ id: string; view_token: string }>();
+        if (!existing.error) {
+          return { id: existing.data.id, viewToken: existing.data.view_token, created: false };
+        }
       }
       throw new Error(`Supabase insert failed: ${error.message}`);
     },
@@ -88,12 +98,11 @@ export function createSupabaseOrderStore(url: string, serviceRoleKey: string) {
     async get(id) {
       const { data, error } = await supabase
         .from("orders")
-        .select("*")
+        .select(VIEW_COLUMNS)
         .eq("id", id)
-        .maybeSingle<OrderRow>();
+        .maybeSingle<Omit<OrderRow, "idempotency_key">>();
       if (error) throw new Error(`Supabase read failed: ${error.message}`);
       return data ? fromRow(data) : null;
     },
   };
-  return store;
 }

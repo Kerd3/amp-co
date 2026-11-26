@@ -12,16 +12,20 @@ import { cartItemsSchema, checkoutSchema } from "./validation";
 
 export type NewOrder = Omit<Order, "id" | "createdAt" | "status"> & { idempotencyKey: string };
 
+/** An order as stored, with the private token that unlocks its confirmation page. */
+export type StoredOrder = Order & { viewToken: string };
+
 export type OrderStore = {
   /**
-   * Saves an order and returns its id. Saving the same idempotency key twice
-   * returns the first order's id instead of creating a second order.
+   * Saves an order and returns its id and private view token. Saving the same
+   * idempotency key twice returns the first order instead of creating a second.
    */
-  insert(order: NewOrder): Promise<{ id: string; created: boolean }>;
+  insert(order: NewOrder): Promise<{ id: string; viewToken: string; created: boolean }>;
+  get(id: string): Promise<StoredOrder | null>;
 };
 
 export type PlaceOrderResult =
-  | { ok: true; orderId: string }
+  | { ok: true; orderId: string; viewToken: string }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
 export const placeOrderInputSchema = z.object({
@@ -112,8 +116,8 @@ export async function createOrder(
   };
 
   try {
-    const { id } = await store.insert(order);
-    return { ok: true, orderId: id };
+    const { id, viewToken } = await store.insert(order);
+    return { ok: true, orderId: id, viewToken };
   } catch (error) {
     console.error("Saving the order failed", error);
     return { ok: false, error: ORDER_ERRORS.storeFailed };
@@ -123,4 +127,9 @@ export async function createOrder(
 /** Formats an order number, for example AMP-2026-000123 (matches the SQL default). */
 export function formatOrderNumber(sequence: number, date = new Date()): string {
   return `AMP-${date.getUTCFullYear()}-${String(sequence).padStart(6, "0")}`;
+}
+
+/** Link to an order's confirmation page, including its private token. */
+export function orderPath(orderId: string, viewToken: string): string {
+  return `/order/${encodeURIComponent(orderId)}?token=${encodeURIComponent(viewToken)}`;
 }

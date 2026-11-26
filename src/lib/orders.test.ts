@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { getProductById } from "@/data/products";
+import { getOrderForView, tokensMatch } from "./order-store";
 import { createMemoryOrderStore } from "./order-store-memory";
 import { fromRow, toRow } from "./order-store-supabase";
-import { ORDER_ERRORS, createOrder, formatOrderNumber, type OrderStore } from "./orders";
+import { ORDER_ERRORS, createOrder, formatOrderNumber, orderPath, type OrderStore } from "./orders";
 import type { CheckoutInput } from "./validation";
 
 const checkout: CheckoutInput = {
@@ -37,8 +38,12 @@ describe("createOrder", () => {
   it("saves an order with totals recalculated on the server", async () => {
     const store = createMemoryOrderStore();
     const result = await createOrder(request(), store);
-    expect(result).toEqual({ ok: true, orderId: formatOrderNumber(1) });
-    const order = store.get(formatOrderNumber(1))!;
+    expect(result).toEqual({
+      ok: true,
+      orderId: formatOrderNumber(1),
+      viewToken: expect.stringMatching(/^[0-9a-f-]{36}$/),
+    });
+    const order = (await store.get(formatOrderNumber(1)))!;
     // ₱4,999 + ₱999 = ₱5,998; bundle 10% = ₱600; free shipping.
     expect(order).toMatchObject({
       currency: "PHP",
@@ -73,7 +78,7 @@ describe("createOrder", () => {
     });
     const result = await createOrder(tampered, store);
     expect(result.ok).toBe(true);
-    const order = store.get(formatOrderNumber(1))!;
+    const order = (await store.get(formatOrderNumber(1)))!;
     expect(order.items[0].unitPrice).toBe(499900);
     expect(order.total).toBe(499900);
     expect(order.discount).toBe(0);
@@ -82,7 +87,10 @@ describe("createOrder", () => {
   it("uses the currency the order was placed in", async () => {
     const store = createMemoryOrderStore();
     await createOrder(request({ currency: "GBP" }), store);
-    expect(store.get(formatOrderNumber(1))).toMatchObject({ currency: "GBP", subtotal: 9000 });
+    expect(await store.get(formatOrderNumber(1))).toMatchObject({
+      currency: "GBP",
+      subtotal: 9000,
+    });
   });
 
   it("returns the same order when the same checkout is submitted twice", async () => {
@@ -94,7 +102,7 @@ describe("createOrder", () => {
       request({ idempotencyKey: "0b0c1d2e-3f40-4a5b-8c6d-7e8f90a1b2c3" }),
       store,
     );
-    expect(third).toEqual({ ok: true, orderId: formatOrderNumber(2) });
+    expect(third).toMatchObject({ ok: true, orderId: formatOrderNumber(2) });
   });
 
   it("rejects a sold-out colour", async () => {
@@ -170,7 +178,10 @@ describe("createOrder", () => {
   });
 
   it("reports a friendly error when saving fails", async () => {
-    const failing: OrderStore = { insert: () => Promise.reject(new Error("db down")) };
+    const failing: OrderStore = {
+      insert: () => Promise.reject(new Error("db down")),
+      get: async () => null,
+    };
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     expect(await createOrder(request(), failing)).toEqual({
       ok: false,
@@ -185,7 +196,7 @@ describe("createOrder", () => {
       request({ checkout: { ...checkout, fullName: "Müller 😀", notes: "<b>gate</b>" } }),
       store,
     );
-    expect(store.get(formatOrderNumber(1))).toMatchObject({
+    expect(await store.get(formatOrderNumber(1))).toMatchObject({
       customer: { fullName: "Müller 😀" },
       address: { notes: "<b>gate</b>" },
     });
@@ -225,12 +236,54 @@ describe("order numbers and Supabase rows", () => {
       id: "AMP-2026-000001",
       created_at: "2026-11-26T00:00:00Z",
       status: "pending",
+      view_token: KEY,
     });
     expect(order).toMatchObject({
       id: "AMP-2026-000001",
       paymentMethod: "COD",
       status: "pending",
       total: 1100,
+      viewToken: KEY,
     });
+  });
+});
+
+describe("getOrderForView", () => {
+  async function placed() {
+    const store = createMemoryOrderStore();
+    const result = await createOrder(request(), store);
+    if (!result.ok) throw new Error("order failed");
+    return { store, ...result };
+  }
+
+  it("returns the order with the right token, without exposing the token", async () => {
+    const { store, orderId, viewToken } = await placed();
+    const order = await getOrderForView(orderId, viewToken, store);
+    expect(order).toMatchObject({ id: orderId, total: 539800 });
+    expect(order).not.toHaveProperty("viewToken");
+  });
+
+  it.each([
+    ["no token", ""],
+    ["a wrong token", "00000000-0000-4000-8000-000000000000"],
+    ["a token of another length", "short"],
+  ])("treats %s like a missing order", async (_label, token) => {
+    const { store, orderId } = await placed();
+    expect(await getOrderForView(orderId, token, store)).toBeNull();
+  });
+
+  it("returns null for an unknown order number", async () => {
+    const { store, viewToken } = await placed();
+    expect(await getOrderForView("AMP-2026-999999", viewToken, store)).toBeNull();
+  });
+
+  it("compares tokens safely", () => {
+    expect(tokensMatch("abc", "abc")).toBe(true);
+    expect(tokensMatch("abc", "abd")).toBe(false);
+    expect(tokensMatch("abc", "abcd")).toBe(false);
+  });
+
+  it("builds the private confirmation link", () => {
+    expect(orderPath("AMP-2026-000001", KEY)).toBe(`/order/AMP-2026-000001?token=${KEY}`);
   });
 });

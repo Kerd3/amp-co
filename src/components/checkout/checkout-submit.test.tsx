@@ -43,7 +43,7 @@ beforeEach(() => {
 describe("placing an order", () => {
   it("sends only choices and the raw form, then clears the cart and opens the confirmation", async () => {
     const user = userEvent.setup();
-    placeOrder.mockResolvedValue({ ok: true, orderId: "AMP-2026-000001" });
+    placeOrder.mockResolvedValue({ ok: true, orderId: "AMP-2026-000001", viewToken: "tok-1" });
     await fillAndSubmit(user);
 
     const input = placeOrder.mock.calls[0][0];
@@ -56,7 +56,7 @@ describe("placing an order", () => {
     expect(JSON.stringify(input)).not.toMatch(/price|total|subtotal/i);
 
     expect(useCartStore.getState().items).toEqual([]);
-    expect(push).toHaveBeenCalledWith("/order/AMP-2026-000001");
+    expect(push).toHaveBeenCalledWith("/order/AMP-2026-000001?token=tok-1");
     expect(replace).not.toHaveBeenCalledWith("/cart");
   });
 
@@ -77,7 +77,7 @@ describe("placing an order", () => {
     const user = userEvent.setup();
     placeOrder
       .mockRejectedValueOnce(new TypeError("Failed to fetch"))
-      .mockResolvedValueOnce({ ok: true, orderId: "AMP-2026-000002" });
+      .mockResolvedValueOnce({ ok: true, orderId: "AMP-2026-000002", viewToken: "tok-2" });
     await fillAndSubmit(user);
     expect(useToastStore.getState().toasts.at(-1)?.message).toBe(NETWORK_ERROR);
     expect(screen.getByRole("textbox", { name: "Email" })).toHaveValue("nina@example.ph");
@@ -87,6 +87,6 @@ describe("placing an order", () => {
     expect(placeOrder.mock.calls[1][0].idempotencyKey).toBe(
       placeOrder.mock.calls[0][0].idempotencyKey,
     );
-    expect(push).toHaveBeenCalledWith("/order/AMP-2026-000002");
+    expect(push).toHaveBeenCalledWith("/order/AMP-2026-000002?token=tok-2");
   });
 });
