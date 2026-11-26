@@ -55,7 +55,7 @@ The site has six pages. A shopper can reach the cart from any page, and checkout
 | Page | Route | What it does |
 | --- | --- | --- |
 | Landing | `/` | Hero, store promises, categories, featured products with filters, bundle offer, newsletter, footer |
-| Shop (all products) | `/shop` | Full product grid, filter by category, sort by price or newest |
+| Shop (all products) | `/shop` | Full product grid, filter by category, sort by newest (default), price, name A to Z or in stock first |
 | Product page | `/product/[slug]` | Image gallery, name, price, colour picker, quantity, stock status, Add to cart, description, specs, related products |
 | Cart | `/cart` | Line items, change quantity, remove, subtotal, shipping, bundle discount, total, Checkout button |
 | Checkout | `/checkout` | Contact and delivery address form, order summary, cash-on-delivery notice, Place order |
@@ -123,6 +123,7 @@ type Product = {
   price: Money; salePrice?: Money;
   colors: { name: string; hex: string; stock: number; images: string[] }[];
   badge?: 'new' | 'bestseller' | 'featured';
+  addedAt: string; // ISO date, used for "newest" sorting
 };
 
 type CartItem = { productId: string; color: string; quantity: number };
@@ -181,7 +182,7 @@ The project is done when every box below is ticked and each one has a test or a 
 
 - [ ] Landing page shows all sections from the design and links to the shop, categories and product pages.
 - [ ] Category filters update the product grid without a page reload; an empty result shows a message.
-- [ ] Shop page sorts by price (low to high, high to low) and newest.
+- [ ] Shop page sorts by newest, price (low to high, high to low), name (A to Z) and in stock first (sold-out products last).
 - [ ] Product page shows gallery, price, colour picker, quantity, stock status and specs; picking a colour swaps the images.
 - [ ] A sold-out colour shows "Sold out" and its Add to cart button is disabled.
 
