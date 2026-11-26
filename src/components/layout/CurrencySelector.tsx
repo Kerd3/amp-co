@@ -24,7 +24,7 @@ export function CurrencySelector() {
         onChange={(event) => {
           if (isCurrency(event.target.value)) setCurrency(event.target.value);
         }}
-        className="h-11 cursor-pointer appearance-none rounded-md border border-foreground/20 bg-background py-0 pr-9 pl-3 text-base font-medium text-foreground transition-colors duration-150 hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="h-11 cursor-pointer appearance-none rounded-lg border border-border bg-card py-0 pr-9 pl-3 text-base font-medium text-foreground tabular-nums transition-colors duration-150 hover:border-input-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {CURRENCIES.map((code) => (
           <option key={code} value={code} title={CURRENCY_NAMES[code]}>
@@ -36,7 +36,7 @@ export function CurrencySelector() {
         aria-hidden="true"
         viewBox="0 0 20 20"
         fill="currentColor"
-        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-foreground/60"
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
       >
         <path
           fillRule="evenodd"

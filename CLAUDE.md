@@ -15,6 +15,7 @@ src/app (routes) · src/components (one folder per area) · src/data/products.ts
 - Never write secrets in code; use .env.local.
 - Never use the em dash character anywhere: UI copy, code comments, docs, commit messages. Use a comma, colon, period or parentheses instead.
 - For all UI and UX work (layout, components, styling, interactions), use the ui-ux-pro-max skill.
+- Follow the design system in design-system/amp-co/MASTER.md; use its token classes (bg-primary, text-muted-foreground, ...), never raw hex in components.
 
 ## Commands
 npm run dev · npm run lint · npm run typecheck · npm test · npm run test:e2e · npm run format
