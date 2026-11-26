@@ -19,6 +19,17 @@
   }
 }
 
+/* <Price> renders every currency; show only the one on <html data-currency>. */
+[data-price-currency] {
+  display: none;
+}
+html[data-currency="USD"] [data-price-currency="USD"],
+html[data-currency="PHP"] [data-price-currency="PHP"],
+html[data-currency="EUR"] [data-price-currency="EUR"],
+html[data-currency="GBP"] [data-price-currency="GBP"] {
+  display: inline;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
