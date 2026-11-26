@@ -16,10 +16,13 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    // Compiles each route once before the parallel tests (see warmup.setup.ts).
+    { name: "warmup", testMatch: /warmup\.setup\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, dependencies: ["warmup"] },
     {
       name: "mobile-360",
       use: { ...devices["Desktop Chrome"], viewport: { width: 360, height: 800 } },
+      dependencies: ["warmup"],
     },
   ],
   webServer: {

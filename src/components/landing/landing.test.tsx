@@ -78,7 +78,7 @@ describe("FeaturedProducts", () => {
 
   it(`shows the first ${FEATURED_LIMIT} products with All selected`, () => {
     render(<FeaturedProducts items={items} />);
-    expect(screen.getByRole("button", { name: "All, 11 products" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "All 11 products" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -89,12 +89,12 @@ describe("FeaturedProducts", () => {
   it("filters by category without a reload and announces the result", async () => {
     const user = userEvent.setup();
     render(<FeaturedProducts items={items} />);
-    await user.click(screen.getByRole("button", { name: "Speakers, 2 products" }));
-    expect(screen.getByRole("button", { name: "Speakers, 2 products" })).toHaveAttribute(
+    await user.click(screen.getByRole("button", { name: "Speakers 2 products" }));
+    expect(screen.getByRole("button", { name: "Speakers 2 products" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    expect(screen.getByRole("button", { name: "All, 11 products" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "All 11 products" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
@@ -105,7 +105,7 @@ describe("FeaturedProducts", () => {
   it("shows a message and a way back when a category is empty", async () => {
     const user = userEvent.setup();
     render(<FeaturedProducts items={items.filter((i) => i.product.category !== "earbuds")} />);
-    await user.click(screen.getByRole("button", { name: "Earbuds, 0 products" }));
+    await user.click(screen.getByRole("button", { name: "Earbuds 0 products" }));
     expect(screen.getByText("No earbuds to show yet.")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("No products in Earbuds");
     await user.click(screen.getByRole("button", { name: "Show all products" }));
@@ -123,11 +123,11 @@ describe("CategoryGrid", () => {
         ]}
       />,
     );
-    expect(screen.getByRole("link", { name: "Speakers, 2 products" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Speakers 2 products" })).toHaveAttribute(
       "href",
       "/shop?category=speakers",
     );
-    expect(screen.getByRole("link", { name: "Wearables, 1 product" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Wearables 1 product" })).toBeInTheDocument();
   });
 });
 

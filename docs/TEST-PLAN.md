@@ -74,12 +74,13 @@ Playwright starts `npm run dev` if it is not already running. Without Supabase k
 | --- | --- |
 | Keyboard use and visible focus | Component tests use roles and focus; `product.spec.ts` (arrow keys on colours), `cart.spec.ts` (mini cart focus trap, Escape, focus return), `checkout.spec.ts` (error summary focus) |
 | Form errors announced | `shared.test.tsx`, `checkout-ui.test.tsx` (role alert, aria-describedby) |
-| 360px to 1440px, no sideways scroll | Every Playwright test also runs at 360px; `full-flow.spec.ts` checks width on every page |
+| 360px to 1440px, no sideways scroll | Every Playwright test also runs at 360px; `full-flow.spec.ts` checks width on every page; `accessibility.spec.ts` checks reflow at 320px |
+| WCAG 2.1 A and AA (automated) | `accessibility.spec.ts`: axe-core on every page and key state (mini cart open, checkout with errors, confirmation), desktop and 360px. Full audit: [ACCESSIBILITY.md](ACCESSIBILITY.md) |
 
 ## Gaps and follow-ups
 
-1. **Automated accessibility scan.** No axe check yet; it needs a new dev dependency (`@axe-core/playwright`), which needs approval. Planned for build step 13 with the Lighthouse pass.
-2. **Lighthouse and Core Web Vitals.** Not automated; build step 13.
+1. **Screen reader testing.** Automated axe checks and roles in tests cover names and states, but a manual pass with NVDA or VoiceOver has not been done.
+2. **Lighthouse Performance below 90 locally.** Accessibility, Best practices and SEO meet 90+; Performance scored 80 to 88 on this machine. Re-measure on the Vercel preview (see [ACCESSIBILITY.md](ACCESSIBILITY.md)).
 3. **Supabase integration.** Orders are tested through the store interface with an in-memory store, and the Supabase row mapping is unit-tested. A test against a real Supabase project (RLS, unique key, view token) needs a project and keys.
 4. **Tampered prices at the HTTP level.** Covered at the function level (`createOrder` ignores any price field). The browser never sends prices, so an HTTP-level test would only repeat this.
 5. **Browsers.** Playwright runs Chromium only. Adding Firefox and WebKit means downloading more browsers.

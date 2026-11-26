@@ -34,7 +34,7 @@ test.describe("shop page", () => {
   }) => {
     await page.goto("/shop?category=speakers");
     await page.evaluate(() => ((window as unknown as { marker: string }).marker = "same-page"));
-    await page.getByRole("button", { name: "Earbuds, 2 products" }).click();
+    await page.getByRole("button", { name: "Earbuds 2 products" }).click();
     await expect(page).toHaveURL(/\?category=earbuds$/);
     await expect(page.getByRole("heading", { level: 1, name: "Earbuds" })).toBeVisible();
     expect(await productNames(page)).toEqual(["Air Buds Pro (ANC)", "Air Buds Basic"]);

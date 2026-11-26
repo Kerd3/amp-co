@@ -3,7 +3,7 @@ import { persist, type PersistStorage } from "zustand/middleware";
 import { getProductById } from "@/data/products";
 import { addToCart, reconcileCart, removeLine, setLineQuantity, type AddResult } from "./cart";
 import type { CartItem } from "./types";
-import { cartItemsSchema } from "./validation";
+import { parseCartItems } from "./cart-items";
 
 export const CART_STORAGE_KEY = "amp-co-cart";
 
@@ -83,8 +83,8 @@ export const useCartStore = create<CartState>()(
       partialize: ({ items }) => ({ items }),
       // A tampered or corrupted cart resets to empty instead of crashing.
       merge: (persisted, current) => {
-        const parsed = cartItemsSchema.safeParse((persisted as { items?: unknown } | null)?.items);
-        return { ...current, items: parsed.success ? parsed.data : [] };
+        const items = parseCartItems((persisted as { items?: unknown } | null)?.items);
+        return { ...current, items: items ?? [] };
       },
       onRehydrateStorage: () => () => {
         useCartStore.setState({ hydrated: true });

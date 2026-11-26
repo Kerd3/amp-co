@@ -15,12 +15,14 @@ import "./globals.css";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
-  subsets: ["latin", "latin-ext"],
+  // Preload only basic Latin; extended characters (₱, accents) still load on demand.
+  subsets: ["latin"],
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
-  subsets: ["latin", "latin-ext"],
+  // Preload only basic Latin; extended characters (₱, accents) still load on demand.
+  subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
 

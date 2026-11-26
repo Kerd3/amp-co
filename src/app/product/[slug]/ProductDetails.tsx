@@ -8,7 +8,7 @@ import { resolveImage } from "@/lib/public-images";
 import type { Product } from "@/lib/types";
 
 const crumbLink =
-  "rounded-sm text-muted-foreground underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex min-h-6 items-center rounded-sm text-muted-foreground underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Breadcrumb, buy box, description, specs and related products for one product. */
 export function ProductDetails({ product }: { product: Product }) {

@@ -1,29 +1,26 @@
+/**
+ * Checkout and server-side schemas. This file loads the phone number library,
+ * so only the checkout page and the server import it; the email rule and the
+ * saved-cart check live in lighter files used on every page.
+ */
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 import { z } from "zod";
 import { COUNTRY_CODES, US_STATES, countryName } from "@/data/countries";
+import { CART_LIMITS } from "./cart-items";
+import { emailSchema } from "./email-schema";
 
-/** Shared email rule, used by the newsletter now and checkout in build step 9. */
-export const emailSchema = z
-  .string()
-  .trim()
-  .min(1, { error: "Enter your email address." })
-  .max(254, { error: "That email address is too long." })
-  .pipe(z.email({ error: "Enter a valid email address, like name@example.com." }));
+export { emailSchema, newsletterSchema, type NewsletterValues } from "./email-schema";
 
-export const newsletterSchema = z.object({ email: emailSchema });
-
-export type NewsletterValues = z.infer<typeof newsletterSchema>;
-
-/** Shape of a saved cart. Anything else in localStorage is treated as tampered. */
+/** Cart lines sent to the server with an order (same limits as the saved-cart check). */
 export const cartItemsSchema = z
   .array(
     z.object({
-      productId: z.string().min(1).max(64),
-      color: z.string().min(1).max(32),
-      quantity: z.number().int().min(1).max(999),
+      productId: z.string().min(1).max(CART_LIMITS.maxIdLength),
+      color: z.string().min(1).max(CART_LIMITS.maxColorLength),
+      quantity: z.number().int().min(1).max(CART_LIMITS.maxQuantity),
     }),
   )
-  .max(50);
+  .max(CART_LIMITS.maxLines);
 
 /* ------------------------------------------------------------------------ */
 /* Checkout. Used in the browser now and again on the server in step 10.    */

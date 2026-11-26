@@ -79,7 +79,7 @@ describe("ShopBrowser", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Speakers" })).toBeInTheDocument();
     expect(shownNames()).toEqual(["Tower Speaker (waterproof)", "Mini Speaker"]);
     expect(sortSelect()).toHaveValue("price-desc");
-    expect(screen.getByRole("button", { name: "Speakers, 2 products" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Speakers 2 products" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -95,7 +95,7 @@ describe("ShopBrowser", () => {
   it("filters by category with a new history entry and no reload", async () => {
     const user = userEvent.setup();
     render(<ShopBrowser items={items} />);
-    await user.click(screen.getByRole("button", { name: "Earbuds, 2 products" }));
+    await user.click(screen.getByRole("button", { name: "Earbuds 2 products" }));
     expect(pushSpy).toHaveBeenCalledWith("/shop?category=earbuds");
     expect(window.location.search).toBe("?category=earbuds");
     expect(screen.getByRole("heading", { level: 1, name: "Earbuds" })).toBeInTheDocument();
@@ -143,7 +143,7 @@ describe("ShopBrowser", () => {
     const user = userEvent.setup();
     originalReplace(null, "", "/shop?category=wearables");
     render(<ShopBrowser items={items} />);
-    await user.click(screen.getByRole("button", { name: "All, 11 products" }));
+    await user.click(screen.getByRole("button", { name: "All 11 products" }));
     expect(pushSpy).toHaveBeenCalledWith("/shop");
   });
 

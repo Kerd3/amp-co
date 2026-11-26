@@ -52,7 +52,7 @@ test("landing page shows every section and links to the shop, categories and pro
   await expect(
     page.getByRole("main").getByRole("link", { name: "Shop all products" }),
   ).toHaveAttribute("href", "/shop");
-  await expect(page.getByRole("link", { name: "Headphones, 2 products" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Headphones 2 products" })).toHaveAttribute(
     "href",
     "/shop?category=headphones",
   );
@@ -62,7 +62,7 @@ test("landing page shows every section and links to the shop, categories and pro
     timeout: 20_000,
   });
   await page.goBack();
-  await page.getByRole("link", { name: "Speakers, 2 products" }).click();
+  await page.getByRole("link", { name: "Speakers 2 products" }).click();
   await expect(page).toHaveURL(/\/shop\?category=speakers$/);
   await expect(page.getByRole("heading", { level: 1, name: "Speakers" })).toBeVisible();
 });

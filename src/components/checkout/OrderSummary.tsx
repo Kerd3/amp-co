@@ -51,7 +51,7 @@ export function OrderSummary({ totals, currency }: { totals: CartTotals; currenc
 
       <Link
         href="/cart"
-        className="self-start rounded-sm text-sm font-medium text-foreground underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex min-h-11 items-center self-start rounded-sm text-sm font-medium text-foreground underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         Edit cart
       </Link>

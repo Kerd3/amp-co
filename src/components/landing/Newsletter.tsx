@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/shared/Button";
 import { CheckCircleIcon } from "@/components/shared/icons";
 import { Input } from "@/components/shared/Input";
-import { newsletterSchema, type NewsletterValues } from "@/lib/validation";
+import { newsletterSchema, type NewsletterValues } from "@/lib/email-schema";
 
 /**
  * Newsletter sign-up. This is a portfolio site, so nothing is stored or sent
