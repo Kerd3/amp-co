@@ -1,8 +1,14 @@
 # Amp & Co. Tech Store
 
+**Live: [amp-co.vercel.app](https://amp-co.vercel.app)** · **Case study: [docs/CASE-STUDY.md](docs/CASE-STUDY.md)**
+
 A portfolio e-commerce store for an own-brand range of headphones, earbuds, wearables, speakers and accessories. It covers the whole shopping flow: browse, filter and sort, pick a colour, cart, cash-on-delivery checkout and an order confirmation, in four currencies (USD, PHP, EUR, GBP).
 
 It is a portfolio project: the products are sample data and nothing is really sold or shipped.
+
+![Amp & Co. landing page](docs/images/home.png)
+
+PageSpeed Insights on production: Performance 97 to 100, and 100 for Accessibility, Best practices and SEO. 305 unit and component tests and 123 end-to-end tests.
 
 ## Highlights
 
@@ -63,6 +69,7 @@ design-system      Design tokens and rules
 
 ## Documentation
 
+- [docs/CASE-STUDY.md](docs/CASE-STUDY.md): portfolio write-up with key decisions, results and lessons
 - [docs/SPEC.md](docs/SPEC.md): product spec and acceptance criteria
 - [docs/TEST-PLAN.md](docs/TEST-PLAN.md): every acceptance criterion mapped to its tests
 - [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md): WCAG audit, contrast table and Lighthouse results
@@ -71,11 +78,15 @@ design-system      Design tokens and rules
 
 ## Production checklist
 
+For a new deployment (all done for amp-co.vercel.app):
+
 - Run all four migrations and set both Supabase variables in Vercel (Preview and Production). `SUPABASE_SERVICE_ROLE_KEY` must be the secret key (`sb_secret_...`), not the publishable one.
-- Add a **rate limit rule in the Vercel Firewall** for POST requests to `/checkout` (for example 10 per 10 minutes per IP). The app also has a honeypot field and a per-instance limit, but those are best effort; the firewall rule is the reliable layer.
-- Decide on Deployment Protection: previews are behind Vercel sign-in by default.
-- Measure the live site with PageSpeed Insights. At launch: Performance 97 to 100, Accessibility 98 to 100 (the shop's heading-order issue is fixed since), and 100 in Best practices and SEO (see the audit).
-- Add the product photos from Google Flow to `public/images/` (placeholders show until then).
+- Add a **rate limit rule in the Vercel Firewall** for POST requests to `/checkout` (10 per 10 minutes per IP). The app also has a honeypot field and a per-instance limit, but those are best effort; the firewall rule is the reliable layer.
+- Set Deployment Protection to previews only, so production is public.
+- Use Node.js 24 in the Vercel project settings, matching development.
+- Measure the live site with PageSpeed Insights (see [the audit](docs/ACCESSIBILITY.md) for the launch results).
+
+Product photos come from Google Flow; see [docs/IMAGE-PROMPTS.md](docs/IMAGE-PROMPTS.md) and run `npm run images:import` after adding downloads to `incoming-images/`.
 
 ## Known limitations
 
