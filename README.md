@@ -31,7 +31,7 @@ Open http://localhost:3000. Without Supabase keys the dev server keeps orders in
 ### Saving real orders (Supabase)
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. In its SQL Editor, run the migrations in order: `supabase/migrations/0001_orders.sql`, `0002_order_view_token.sql`, `0003_stock.sql`.
+2. In its SQL Editor, run the migrations in order: `supabase/migrations/0001_orders.sql`, `0002_order_view_token.sql`, `0003_stock.sql`, `0004_service_role_grants.sql`.
 3. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from Project Settings > API. Never commit `.env.local`.
 
 The service role key is only read on the server (`src/lib/order-store.ts`); Row Level Security is on with no policies, so the public cannot read or write orders or stock. A production build refuses to place orders without these keys rather than losing them.
@@ -71,7 +71,7 @@ design-system      Design tokens and rules
 
 ## Production checklist
 
-- Run all three migrations and set both Supabase variables in Vercel (Preview and Production).
+- Run all four migrations and set both Supabase variables in Vercel (Preview and Production). `SUPABASE_SERVICE_ROLE_KEY` must be the secret key (`sb_secret_...`), not the publishable one.
 - Add a **rate limit rule in the Vercel Firewall** for POST requests to `/checkout` (for example 10 per 10 minutes per IP). The app also has a honeypot field and a per-instance limit, but those are best effort; the firewall rule is the reliable layer.
 - Decide on Deployment Protection: previews are behind Vercel sign-in by default.
 - Measure the live site with PageSpeed Insights (local Lighthouse Performance was 80 to 88; see the audit).
