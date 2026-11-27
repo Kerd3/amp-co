@@ -1,15 +1,16 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
+import { AVAILABLE_IMAGES } from "@/data/available-images";
 import { manifestKey, type ImageManifest } from "./image-manifest";
 
 /**
- * Server only. Returns the path when the file exists in /public, otherwise
- * null so the UI shows a placeholder instead of requesting a missing image.
- * Product photos arrive from Google Flow over time (docs/IMAGE-PROMPTS.md).
+ * Returns the path when the image is in /public, otherwise null so the UI shows
+ * a placeholder instead of requesting a missing image. Product photos arrive
+ * from Google Flow over time (docs/IMAGE-PROMPTS.md); `npm run images:import`
+ * keeps the list up to date. A list rather than a disk check, because a
+ * serverless function on Vercel may not have the public folder.
  */
 export function resolveImage(src: string | undefined): string | null {
   if (!src) return null;
-  return existsSync(path.join(process.cwd(), "public", src)) ? src : null;
+  return AVAILABLE_IMAGES.has(src) ? src : null;
 }
 
 export const HERO_IMAGE = "/images/hero/hero-hp-studio.webp";

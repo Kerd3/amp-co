@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "images:import": "node scripts/import-images.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
