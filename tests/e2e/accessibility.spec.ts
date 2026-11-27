@@ -31,7 +31,12 @@ async function expectNoViolations(page: Page, label: string) {
     // The Next.js dev tools badge is not part of the site.
     .exclude("nextjs-portal")
     .analyze();
-  const summary = results.violations.map(
+  // Heading order is a best-practice rule, not WCAG, but Lighthouse scores it.
+  const headings = await new AxeBuilder({ page })
+    .withRules(["heading-order"])
+    .exclude("nextjs-portal")
+    .analyze();
+  const summary = [...results.violations, ...headings.violations].map(
     (v) =>
       `${v.id} (${v.impact}): ${v.help}\n` +
       v.nodes

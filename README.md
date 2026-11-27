@@ -74,7 +74,7 @@ design-system      Design tokens and rules
 - Run all four migrations and set both Supabase variables in Vercel (Preview and Production). `SUPABASE_SERVICE_ROLE_KEY` must be the secret key (`sb_secret_...`), not the publishable one.
 - Add a **rate limit rule in the Vercel Firewall** for POST requests to `/checkout` (for example 10 per 10 minutes per IP). The app also has a honeypot field and a per-instance limit, but those are best effort; the firewall rule is the reliable layer.
 - Decide on Deployment Protection: previews are behind Vercel sign-in by default.
-- Measure the live site with PageSpeed Insights (local Lighthouse Performance was 80 to 88; see the audit).
+- Measure the live site with PageSpeed Insights. At launch: Performance 97 to 100, Accessibility 98 to 100 (the shop's heading-order issue is fixed since), and 100 in Best practices and SEO (see the audit).
 - Add the product photos from Google Flow to `public/images/` (placeholders show until then).
 
 ## Known limitations

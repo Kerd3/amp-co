@@ -100,4 +100,21 @@ Lighthouse 12, mobile emulation (simulated slow 4G and 4x CPU slowdown), product
 
 **Against the spec target (90+ in every category):** Accessibility, Best practices and SEO meet it. Performance does not yet: 80 to 88. The pages paint their largest element in under 0.7 seconds in the real trace; the simulated score is held back by the JavaScript every Next.js and React page ships (about 150 KiB compressed of the roughly 210 KiB), and scores on this machine varied by up to 12 points between runs.
 
-**Next step:** measure the deployed preview with PageSpeed Insights, which runs on consistent hardware and serves the site from Vercel's CDN. If Performance is still under 90 there, the remaining levers are loading the newsletter form's code later and trimming client components from the shared layout.
+## PageSpeed Insights (production)
+
+Measured on amp-co.vercel.app on 27 November 2026, after launch and with the product photos in place. Lighthouse 13.6 on Google's servers; mobile is an emulated Moto G Power on slow 4G.
+
+| Page | Device | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | Mobile | 97 | 100 | 100 | 100 | 0.9 s | 2.6 s | 80 ms | 0 |
+| Home | Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.5 s | 20 ms | 0 |
+| Shop | Mobile | 99 | 98 | 100 | 100 | 0.9 s | 2.1 s | 20 ms | 0 |
+| Shop | Desktop | 100 | 98 | 100 | 100 | 0.3 s | 0.5 s | 20 ms | 0 |
+| Product | Mobile | 99 | 100 | 100 | 100 | 0.9 s | 2.1 s | 20 ms | 0 |
+| Product | Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.4 s | 50 ms | 0 |
+
+Every category meets the spec target of 90+ on every page. On Vercel's CDN the Performance score is well above the local runs above.
+
+The shop's 98 for Accessibility came from heading order: the page jumped from the h1 to the product names (h3). The shop now has a visually hidden "Products" h2 above the grid, and the axe tests also run the heading-order rule on every page so this cannot come back unnoticed.
+
+Remaining suggestions from the report, none of them failing: about 62 KiB of unused JavaScript (the shared Next.js and React bundles), 14 KiB of legacy JavaScript polyfills and one long main-thread task on the home page.

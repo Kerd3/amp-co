@@ -84,7 +84,11 @@ export function ShopBrowser({ items }: { items: ProductCardData[] }) {
       </p>
 
       {visible.length > 0 ? (
-        <ProductGrid items={visible} className="mt-8" />
+        <>
+          {/* Keeps the outline h1 > h2 > h3: product names in the cards are h3. */}
+          <h2 className="sr-only">Products</h2>
+          <ProductGrid items={visible} className="mt-8" />
+        </>
       ) : (
         <EmptyResults
           className="mt-8"
