@@ -57,13 +57,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-studio-black-angle.webp`
+- [x] `hp-studio-black-angle.webp`
 
   ```text
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-studio-black-detail.webp`
+- [x] `hp-studio-black-detail.webp`
 
   ```text
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -75,13 +75,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in matte white finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-studio-white-angle.webp`
+- [x] `hp-studio-white-angle.webp`
 
   ```text
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in matte white finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-studio-white-detail.webp`
+- [x] `hp-studio-white-detail.webp`
 
   ```text
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in matte white finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -93,13 +93,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in deep blue finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-studio-blue-angle.webp`
+- [x] `hp-studio-blue-angle.webp`
 
   ```text
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in deep blue finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-studio-blue-detail.webp`
+- [x] `hp-studio-blue-detail.webp`
 
   ```text
   Studio product photo of over-ear wireless noise-cancelling headphones with cushioned ear cups and a padded headband in deep blue finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -113,13 +113,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of lightweight on-ear wireless headphones with a slim adjustable headband in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-lite-black-angle.webp`
+- [x] `hp-lite-black-angle.webp`
 
   ```text
   Studio product photo of lightweight on-ear wireless headphones with a slim adjustable headband in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-lite-black-detail.webp`
+- [x] `hp-lite-black-detail.webp`
 
   ```text
   Studio product photo of lightweight on-ear wireless headphones with a slim adjustable headband in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -131,13 +131,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of lightweight on-ear wireless headphones with a slim adjustable headband in matte white finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-lite-white-angle.webp`
+- [x] `hp-lite-white-angle.webp`
 
   ```text
   Studio product photo of lightweight on-ear wireless headphones with a slim adjustable headband in matte white finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `hp-lite-white-detail.webp`
+- [x] `hp-lite-white-detail.webp`
 
   ```text
   Studio product photo of lightweight on-ear wireless headphones with a slim adjustable headband in matte white finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -151,13 +151,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of true wireless noise-cancelling earbuds with a compact rounded charging case, case lid open, both earbuds visible in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-pro-black-angle.webp`
+- [x] `eb-pro-black-angle.webp`
 
   ```text
   Studio product photo of true wireless noise-cancelling earbuds with a compact rounded charging case, case lid open, both earbuds visible in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-pro-black-detail.webp`
+- [x] `eb-pro-black-detail.webp`
 
   ```text
   Studio product photo of true wireless noise-cancelling earbuds with a compact rounded charging case, case lid open, both earbuds visible in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -169,13 +169,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of true wireless noise-cancelling earbuds with a compact rounded charging case, case lid open, both earbuds visible in matte white finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-pro-white-angle.webp`
+- [x] `eb-pro-white-angle.webp`
 
   ```text
   Studio product photo of true wireless noise-cancelling earbuds with a compact rounded charging case, case lid open, both earbuds visible in matte white finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-pro-white-detail.webp`
+- [x] `eb-pro-white-detail.webp`
 
   ```text
   Studio product photo of true wireless noise-cancelling earbuds with a compact rounded charging case, case lid open, both earbuds visible in matte white finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -189,13 +189,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of true wireless earbuds with a small pill-shaped charging case, case lid open, both earbuds visible in matte white finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-basic-white-angle.webp`
+- [x] `eb-basic-white-angle.webp`
 
   ```text
   Studio product photo of true wireless earbuds with a small pill-shaped charging case, case lid open, both earbuds visible in matte white finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-basic-white-detail.webp`
+- [x] `eb-basic-white-detail.webp`
 
   ```text
   Studio product photo of true wireless earbuds with a small pill-shaped charging case, case lid open, both earbuds visible in matte white finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -207,13 +207,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of true wireless earbuds with a small pill-shaped charging case, case lid open, both earbuds visible in deep blue finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-basic-blue-angle.webp`
+- [x] `eb-basic-blue-angle.webp`
 
   ```text
   Studio product photo of true wireless earbuds with a small pill-shaped charging case, case lid open, both earbuds visible in deep blue finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `eb-basic-blue-detail.webp`
+- [x] `eb-basic-blue-detail.webp`
 
   ```text
   Studio product photo of true wireless earbuds with a small pill-shaped charging case, case lid open, both earbuds visible in deep blue finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -227,13 +227,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of square smartwatch with a blank dark screen and a soft silicone strap in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-watch-black-angle.webp`
+- [x] `wr-watch-black-angle.webp`
 
   ```text
   Studio product photo of square smartwatch with a blank dark screen and a soft silicone strap in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-watch-black-detail.webp`
+- [x] `wr-watch-black-detail.webp`
 
   ```text
   Studio product photo of square smartwatch with a blank dark screen and a soft silicone strap in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -245,13 +245,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of square smartwatch with a blank dark screen and a soft silicone strap in brushed silver finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-watch-silver-angle.webp`
+- [x] `wr-watch-silver-angle.webp`
 
   ```text
   Studio product photo of square smartwatch with a blank dark screen and a soft silicone strap in brushed silver finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-watch-silver-detail.webp`
+- [x] `wr-watch-silver-detail.webp`
 
   ```text
   Studio product photo of square smartwatch with a blank dark screen and a soft silicone strap in brushed silver finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -265,13 +265,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of slim fitness tracker band with a small blank dark screen and a silicone strap in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-band-black-angle.webp`
+- [x] `wr-band-black-angle.webp`
 
   ```text
   Studio product photo of slim fitness tracker band with a small blank dark screen and a silicone strap in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-band-black-detail.webp`
+- [x] `wr-band-black-detail.webp`
 
   ```text
   Studio product photo of slim fitness tracker band with a small blank dark screen and a silicone strap in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -283,13 +283,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of slim fitness tracker band with a small blank dark screen and a silicone strap in deep blue finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-band-blue-angle.webp`
+- [x] `wr-band-blue-angle.webp`
 
   ```text
   Studio product photo of slim fitness tracker band with a small blank dark screen and a silicone strap in deep blue finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `wr-band-blue-detail.webp`
+- [x] `wr-band-blue-detail.webp`
 
   ```text
   Studio product photo of slim fitness tracker band with a small blank dark screen and a silicone strap in deep blue finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -303,13 +303,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of tall cylindrical waterproof portable bluetooth speaker with fabric mesh and a carry strap in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-tower-black-angle.webp`
+- [x] `sp-tower-black-angle.webp`
 
   ```text
   Studio product photo of tall cylindrical waterproof portable bluetooth speaker with fabric mesh and a carry strap in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-tower-black-detail.webp`
+- [x] `sp-tower-black-detail.webp`
 
   ```text
   Studio product photo of tall cylindrical waterproof portable bluetooth speaker with fabric mesh and a carry strap in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -321,13 +321,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of tall cylindrical waterproof portable bluetooth speaker with fabric mesh and a carry strap in deep blue finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-tower-blue-angle.webp`
+- [x] `sp-tower-blue-angle.webp`
 
   ```text
   Studio product photo of tall cylindrical waterproof portable bluetooth speaker with fabric mesh and a carry strap in deep blue finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-tower-blue-detail.webp`
+- [x] `sp-tower-blue-detail.webp`
 
   ```text
   Studio product photo of tall cylindrical waterproof portable bluetooth speaker with fabric mesh and a carry strap in deep blue finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -341,13 +341,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-mini-black-angle.webp`
+- [x] `sp-mini-black-angle.webp`
 
   ```text
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-mini-black-detail.webp`
+- [x] `sp-mini-black-detail.webp`
 
   ```text
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -359,13 +359,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in matte white finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-mini-white-angle.webp`
+- [x] `sp-mini-white-angle.webp`
 
   ```text
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in matte white finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-mini-white-detail.webp`
+- [x] `sp-mini-white-detail.webp`
 
   ```text
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in matte white finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -377,13 +377,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in deep blue finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-mini-blue-angle.webp`
+- [x] `sp-mini-blue-angle.webp`
 
   ```text
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in deep blue finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `sp-mini-blue-detail.webp`
+- [x] `sp-mini-blue-detail.webp`
 
   ```text
   Studio product photo of small round portable bluetooth speaker with fabric mesh and a short wrist loop in deep blue finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -397,13 +397,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of compact 65W USB-C wall charger with folding prongs and two USB-C ports in matte white finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-charger-white-angle.webp`
+- [x] `ac-charger-white-angle.webp`
 
   ```text
   Studio product photo of compact 65W USB-C wall charger with folding prongs and two USB-C ports in matte white finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-charger-white-detail.webp`
+- [x] `ac-charger-white-detail.webp`
 
   ```text
   Studio product photo of compact 65W USB-C wall charger with folding prongs and two USB-C ports in matte white finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -417,13 +417,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of slim rectangular 20,000mAh power bank with USB-C ports and a small LED indicator row in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-powerbank-black-angle.webp`
+- [x] `ac-powerbank-black-angle.webp`
 
   ```text
   Studio product photo of slim rectangular 20,000mAh power bank with USB-C ports and a small LED indicator row in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-powerbank-black-detail.webp`
+- [x] `ac-powerbank-black-detail.webp`
 
   ```text
   Studio product photo of slim rectangular 20,000mAh power bank with USB-C ports and a small LED indicator row in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -435,13 +435,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of slim rectangular 20,000mAh power bank with USB-C ports and a small LED indicator row in matte white finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-powerbank-white-angle.webp`
+- [x] `ac-powerbank-white-angle.webp`
 
   ```text
   Studio product photo of slim rectangular 20,000mAh power bank with USB-C ports and a small LED indicator row in matte white finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-powerbank-white-detail.webp`
+- [x] `ac-powerbank-white-detail.webp`
 
   ```text
   Studio product photo of slim rectangular 20,000mAh power bank with USB-C ports and a small LED indicator row in matte white finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -455,13 +455,13 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
   Studio product photo of neatly coiled braided USB-C to USB-C cable, 1 metre in matte black finish, minimal modern design, no logos or text, front view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-cable-black-angle.webp`
+- [x] `ac-cable-black-angle.webp`
 
   ```text
   Studio product photo of neatly coiled braided USB-C to USB-C cable, 1 metre in matte black finish, minimal modern design, no logos or text, three-quarter angle view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
   ```
 
-- [ ] `ac-cable-black-detail.webp`
+- [x] `ac-cable-black-detail.webp`
 
   ```text
   Studio product photo of neatly coiled braided USB-C to USB-C cable, 1 metre in matte black finish, minimal modern design, no logos or text, close-up detail view, centered on a seamless light grey (#F1F5F9) background, soft diffused studio lighting, subtle shadow, high detail, photorealistic, square 1:1 framing
@@ -509,7 +509,7 @@ The spec says 1 to 3 colours per product but does not name them. These are a dra
 
 ## Lifestyle (optional)
 
-- [ ] `public/images/lifestyle/bundle-promo.webp` (1600 x 900, 16:9)
+- [x] `public/images/lifestyle/bundle-promo.webp` (1600 x 900, 16:9)
 
   ```text
   Lifestyle photo of a person relaxing at home wearing matte black over-ear wireless headphones, a matte black cylindrical bluetooth speaker on a wooden side table nearby, minimal modern interior, no logos or text, soft natural window light, calm muted tones with light grey walls, photorealistic, 16:9 framing with empty space on the right for text

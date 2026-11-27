@@ -115,6 +115,6 @@ Measured on amp-co.vercel.app on 27 November 2026, after launch and with the pro
 
 Every category meets the spec target of 90+ on every page. On Vercel's CDN the Performance score is well above the local runs above.
 
-The shop's 98 for Accessibility came from heading order: the page jumped from the h1 to the product names (h3). The shop now has a visually hidden "Products" h2 above the grid, and the axe tests also run the heading-order rule on every page so this cannot come back unnoticed.
+The shop's 98 for Accessibility came from heading order: the page jumped from the h1 to the product names (h3). The shop now has a visually hidden "Products" h2 above the grid, and the axe tests also run the heading-order rule on every page so this cannot come back unnoticed. Re-measured after the fix: shop mobile 99 / 100 / 100 / 100 (LCP 1.8 s) and desktop 100 in every category.
 
 Remaining suggestions from the report, none of them failing: about 62 KiB of unused JavaScript (the shared Next.js and React bundles), 14 KiB of legacy JavaScript polyfills and one long main-thread task on the home page.
