@@ -46,3 +46,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Google Flow downloads waiting for npm run images:import
+/incoming-images/

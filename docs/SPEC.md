@@ -55,7 +55,7 @@ The site has six pages. A shopper can reach the cart from any page, and checkout
 | Page | Route | What it does |
 | --- | --- | --- |
 | Landing | `/` | Hero, store promises, categories, featured products with filters, bundle offer, newsletter, footer |
-| Shop (all products) | `/shop` | Full product grid, filter by category, sort by price or newest |
+| Shop (all products) | `/shop` | Full product grid, filter by category, sort by newest (default), price, name A to Z or in stock first |
 | Product page | `/product/[slug]` | Image gallery, name, price, colour picker, quantity, stock status, Add to cart, description, specs, related products |
 | Cart | `/cart` | Line items, change quantity, remove, subtotal, shipping, bundle discount, total, Checkout button |
 | Checkout | `/checkout` | Contact and delivery address form, order summary, cash-on-delivery notice, Place order |
@@ -105,7 +105,7 @@ Checkout rules:
 - The order summary shows items, subtotal, shipping, discount and the **amount to pay on delivery**.
 - A clear notice says "Pay with cash when your order arrives. Please prepare the exact amount."
 - The Place order button is disabled while submitting, so one click places one order.
-- After placing, the cart empties and the shopper lands on the confirmation page with an order number like `VLT-2026-000123`.
+- After placing, the cart empties and the shopper lands on the confirmation page with an order number like `AMP-2026-000123`. The confirmation link also carries a private token, because order numbers are easy to guess.
 - Order status starts as **Pending confirmation**. Later statuses: Confirmed, Shipped, Delivered, Cancelled.
 
 ## Data model and components
@@ -123,12 +123,13 @@ type Product = {
   price: Money; salePrice?: Money;
   colors: { name: string; hex: string; stock: number; images: string[] }[];
   badge?: 'new' | 'bestseller' | 'featured';
+  addedAt: string; // ISO date, used for "newest" sorting
 };
 
 type CartItem = { productId: string; color: string; quantity: number };
 
 type Order = {
-  id: string; // VLT-2026-000123
+  id: string; // AMP-2026-000123
   createdAt: string; currency: Currency;
   items: { productId: string; name: string; color: string; quantity: number; unitPrice: number }[];
   subtotal: number; shipping: number; discount: number; total: number;
@@ -169,7 +170,7 @@ The recommended stack is Next.js with a small database for orders. That shows fu
 Architecture rules:
 
 - **The server recalculates every order.** It looks up prices from the product data and ignores any price sent by the browser.
-- The server checks stock before saving an order and rejects quantities above stock.
+- The server checks stock before saving an order and rejects quantities above stock. The database owns stock: checking it, reducing it and saving the order happen in one transaction (`place_order`), so two shoppers cannot buy the same last unit.
 - Supabase keys live in `.env.local` and Vercel environment settings, never in code or in AI prompts.
 - Orders can only be inserted from the server; the public cannot read the orders table.
 
@@ -181,7 +182,7 @@ The project is done when every box below is ticked and each one has a test or a 
 
 - [ ] Landing page shows all sections from the design and links to the shop, categories and product pages.
 - [ ] Category filters update the product grid without a page reload; an empty result shows a message.
-- [ ] Shop page sorts by price (low to high, high to low) and newest.
+- [ ] Shop page sorts by newest, price (low to high, high to low), name (A to Z) and in stock first (sold-out products last).
 - [ ] Product page shows gallery, price, colour picker, quantity, stock status and specs; picking a colour swaps the images.
 - [ ] A sold-out colour shows "Sold out" and its Add to cart button is disabled.
 
