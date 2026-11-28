@@ -35,6 +35,9 @@ export function CartLine({ line, currency, compact = false, onNavigate }: CartLi
           // The name sits right next to the image, so the placeholder shows only its icon.
           label=""
           sizes={compact ? "80px" : "112px"}
+          // On the short cart page a thumbnail is often the largest element on screen,
+          // so load it right away; the mini cart only opens on click, so it stays lazy.
+          loading={compact ? undefined : "eager"}
           className={available ? "" : "opacity-50"}
         />
       </div>

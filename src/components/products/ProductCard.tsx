@@ -27,7 +27,8 @@ export function ProductCard({
   product,
   image,
   sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw",
-}: ProductCardData & { sizes?: string }) {
+  loading,
+}: ProductCardData & { sizes?: string; loading?: "eager" | "lazy" }) {
   const inStock = hasStock(product);
   const colourNames = product.colors.map((c) => c.name);
   const badge = inStock ? product.badge : "sold-out";
@@ -40,6 +41,7 @@ export function ProductCard({
           alt={`${product.name} in ${colourNames[0]}`}
           label={product.name}
           sizes={sizes}
+          loading={loading}
           className="transition-transform duration-300 group-hover:scale-[1.03]"
         />
         {badge && <Badge variant={badge} className="absolute top-3 left-3" />}
