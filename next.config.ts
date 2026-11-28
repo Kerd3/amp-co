@@ -1,12 +1,36 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV !== "production";
+
 /**
- * Security headers on every response. The CSP here only sets frame-ancestors
- * (no embedding in other sites, which blocks clickjacking); a full script CSP
- * would need nonces for the inline currency script and is left for later.
+ * Content Security Policy. Everything the site loads is same-origin, so every
+ * directive is locked to 'self'. React escaping is still the first defence
+ * against XSS; this policy is the backstop that limits what an injected script
+ * could do: no external script can load (script-src 'self'), no plugins
+ * (object-src 'none'), no <base> URL hijack (base-uri 'none'), and forms can
+ * only post back to this origin (form-action 'self').
+ *
+ * script/style keep 'unsafe-inline' because Next streams ~20 inline scripts
+ * per page and a nonce would force dynamic rendering (dropping Cache Components
+ * caching). Dev also needs 'unsafe-eval' and a websocket for hot reload.
  */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "frame-src 'none'",
+].join("; ");
+
+/** Security headers on every response. */
 const SECURITY_HEADERS = [
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
   // Older browsers that ignore frame-ancestors.
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
