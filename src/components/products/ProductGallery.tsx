@@ -52,7 +52,11 @@ export function ProductGallery({ productName, colorName, images }: ProductGaller
             }`}
           >
             {src ? (
-              <ProductImage src={src} alt="" label="" sizes="80px" />
+              // The thumbnails sit right under the main image, so they are on screen
+              // when the page opens. Eager also keeps Next's dev LCP check accurate:
+              // it tracks images by URL, and a lazy thumbnail of the main photo made
+              // the preloaded main image look lazy.
+              <ProductImage src={src} alt="" label="" sizes="80px" loading="eager" />
             ) : (
               <span className="absolute inset-0 flex items-center justify-center text-xs font-medium text-muted-foreground">
                 {view(index)}

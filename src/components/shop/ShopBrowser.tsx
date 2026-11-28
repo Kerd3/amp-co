@@ -87,7 +87,8 @@ export function ShopBrowser({ items }: { items: ProductCardData[] }) {
         <>
           {/* Keeps the outline h1 > h2 > h3: product names in the cards are h3. */}
           <h2 className="sr-only">Products</h2>
-          <ProductGrid items={visible} className="mt-8" />
+          {/* The first row (up to 4 cards) is on screen when the page opens. */}
+          <ProductGrid items={visible} className="mt-8" eagerCount={4} />
         </>
       ) : (
         <EmptyResults

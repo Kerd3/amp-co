@@ -12,6 +12,11 @@ type ProductImageProps = {
   sizes: string;
   /** Only for the above-the-fold hero image (Next 16 replaces `priority` with `preload`). */
   preload?: boolean;
+  /**
+   * "eager" for images that may be the largest element on screen when the page
+   * opens, such as the first row of a grid. Ignored when `preload` is set.
+   */
+  loading?: "eager" | "lazy";
   className?: string;
 };
 
@@ -26,6 +31,7 @@ export function ProductImage({
   label,
   sizes,
   preload = false,
+  loading,
   className = "",
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
@@ -65,6 +71,8 @@ export function ProductImage({
       fill
       sizes={sizes}
       preload={preload}
+      // Next does not allow loading together with preload.
+      loading={preload ? undefined : loading}
       onError={() => setFailed(true)}
       className={`object-cover ${className}`}
     />
