@@ -70,6 +70,7 @@ design-system      Design tokens and rules
 ## Documentation
 
 - [docs/CASE-STUDY.md](docs/CASE-STUDY.md): portfolio write-up with key decisions, results and lessons
+- [docs/SECURITY-REVIEW.md](docs/SECURITY-REVIEW.md): attacker-style security audit, what was blocked, and the hardening done
 - [docs/SPEC.md](docs/SPEC.md): product spec and acceptance criteria
 - [docs/TEST-PLAN.md](docs/TEST-PLAN.md): every acceptance criterion mapped to its tests
 - [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md): WCAG audit, contrast table and Lighthouse results
