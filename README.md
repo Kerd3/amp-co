@@ -92,4 +92,4 @@ Product photos come from Google Flow; see [docs/IMAGE-PROMPTS.md](docs/IMAGE-PRO
 
 - The storefront shows stock from the catalog file; the database is the authority at checkout, so a product can look available and then be refused if it sold out.
 - No accounts, online payments, emails, admin panel or real shipping (out of scope for version 1; see the spec).
-- A full script Content Security Policy is not set yet; the current one only blocks embedding the site in other pages.
+- The Content Security Policy locks every resource to the same origin (no external scripts, objects, framing, or form posts, and no `<base>` hijack), but it keeps `script-src 'unsafe-inline'` because Next streams inline scripts and a nonce would force dynamic rendering. React escaping remains the primary XSS defence; a nonce-based policy is the next step if the site stops relying on static caching.
